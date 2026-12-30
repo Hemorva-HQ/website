@@ -3,6 +3,16 @@ title: Changelog
 description: Hemorva release notes
 ---
 
+## 0.0.2
+
+REST CRUD + SQLite becomes the second foundation release.
+
+- The `products` table is created by a versioned migration (`sql.migrate`, version 1). Restarting does not re-run it.
+- The SQLite pool is pinned in `main` with two WAL readers and a 5 second busy timeout.
+- Tests for the example cover the full CRUD lifecycle, the `404` and `422` mappings, and migration idempotency.
+
+Tested pair: Hemorva `0.0.2` with Blood `0.0.28`.
+
 ## 0.0.1
 
 First foundation release.
