@@ -1,11 +1,17 @@
 ---
 title: REST API with SQLite
-description: Product CRUD example in examples/rest-api
+description: Product CRUD example in examples/rest-api (0.0.2)
 ---
 
 This example lives in `examples/rest-api` in the framework repo. It uses
 `@derive(http.Api)` for routes, `sql.sqlite` for data, and a `DocsApp`
 wrapper so `/openapi.json` and `/docs` are served too.
+
+Since `0.0.2` the schema is created by a versioned migration
+(`sql.migrate`, version 1) instead of a loose DDL script. Restarting the
+server does not re-run it. The pool is pinned in `main` with two WAL
+readers and a 5 second busy timeout; contention surfaces as an error
+after that timeout, never as a hang.
 
 ## Endpoints
 
@@ -15,6 +21,8 @@ wrapper so `/openapi.json` and `/docs` are served too.
 - `POST /api/products` — create a product, replies `201`.
 - `PUT /api/products/{id}` — update a product.
 - `DELETE /api/products/{id}` — delete a product.
+
+A product with an empty name is rejected with `422`.
 
 ## Run it
 
@@ -26,8 +34,14 @@ DB_PATH=./data.db blood run
 The server listens on `127.0.0.1:8080`. Open
 `http://127.0.0.1:8080/docs` to try the endpoints in the browser.
 
+```sh title="Terminal"
+curl -X POST http://127.0.0.1:8080/api/products -H 'Content-Type: application/json' -d '{"name":"kopi","price":15000,"stock":10}'
+curl http://127.0.0.1:8080/api/products
+curl http://127.0.0.1:8080/api/products/999
+```
+
 ## Schema note
 
-The table is created at startup with `CREATE TABLE IF NOT EXISTS`, so
-restarting the server does not wipe data. The database path comes from
-`DB_PATH` and defaults to `data.db` in the working folder.
+`DB_PATH` controls where the database file lives and defaults to
+`data.db` in the working folder. The `products` table and the
+migration record are created together, in one transaction, on first run.
