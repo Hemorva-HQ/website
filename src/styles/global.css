@@ -1,0 +1,16 @@
+@import 'tailwindcss';
+@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/preset.css';
+
+@theme {
+  --color-fd-primary: #c1121f;
+}
+
+.dark {
+  --color-fd-primary: #ff5a5a;
+}
+
+body {
+  background: #090909;
+  color: #f5f0ea;
+}

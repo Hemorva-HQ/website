@@ -1,0 +1,33 @@
+---
+title: REST API dengan SQLite
+description: Contoh CRUD produk di examples/rest-api
+---
+
+Contoh ini ada di `examples/rest-api` di repo framework. Ia memakai
+`@derive(http.Api)` untuk route, `sql.sqlite` untuk data, dan wrapper
+`DocsApp` agar `/openapi.json` dan `/docs` ikut terlayani.
+
+## Endpoint
+
+- `GET /health` — cek server hidup.
+- `GET /api/products` — daftar produk.
+- `GET /api/products/{id}` — satu produk, `404` bila tidak ada.
+- `POST /api/products` — buat produk, balas `201`.
+- `PUT /api/products/{id}` — ubah produk.
+- `DELETE /api/products/{id}` — hapus produk.
+
+## Jalankan
+
+```sh title="Terminal"
+cd bloodlust/examples/rest-api
+DB_PATH=./data.db blood run
+```
+
+Server mendengarkan di `127.0.0.1:8080`. Buka
+`http://127.0.0.1:8080/docs` untuk mencoba endpoint dari browser.
+
+## Catatan skema
+
+Tabel dibuat saat startup dengan `CREATE TABLE IF NOT EXISTS`, jadi
+menjalankan ulang server tidak menghapus data. Path database diambil
+dari variabel `DB_PATH` dan default-nya `simple_crud.db` di folder kerja.

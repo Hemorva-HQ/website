@@ -1,16 +1,26 @@
 ---
+import Layout from "@/layouts/Layout.astro";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Bloodlust" description="Framework HTTP minimalist untuk Blood">
+  <main style="max-width:760px;margin:0 auto;padding:96px 24px 64px">
+    <p style="letter-spacing:.18em;text-transform:uppercase;font-size:12px;opacity:.7">Blood backend framework</p>
+    <h1 style="font-size:64px;line-height:1.02;margin:16px 0 20px">Bloodlust</h1>
+    <p style="font-size:20px;line-height:1.5;opacity:.88">
+      Framework HTTP minimalist untuk Blood. Endpoint ditulis sebagai service,
+      perilakunya sebagai layer, dan komposisinya lewat blok provide.
+    </p>
+    <p style="margin-top:28px">
+      <a href="/docs" style="display:inline-block;padding:12px 20px;border:1px solid #c1121f;color:#fff;text-decoration:none">Baca docs</a>
+      <a href="https://github.com/Bloodlust-Hub/bloodlust" style="display:inline-block;padding:12px 20px;margin-left:12px;border:1px solid #444;color:#f5f0ea;text-decoration:none">GitHub</a>
+    </p>
+    <pre style="margin-top:40px;padding:16px;background:#141414;overflow:auto"><code>blood new my-api
+cd my-api
+blood run
+# buka http://127.0.0.1:8080/docs</code></pre>
+    <p style="margin-top:32px;opacity:.75;font-size:14px">
+      Fondasi 0.0.1 di Blood 0.0.28. Crypto dan TLS di Blood masih unaudited;
+      jangan pakai untuk produksi.
+    </p>
+  </main>
+</Layout>

@@ -1,0 +1,70 @@
+---
+title: Quick start
+description: Jalan pertama dengan Bloodlust di Blood 0.0.28
+---
+
+Bloodlust adalah framework HTTP untuk Blood. Kamu menulis endpoint sebagai
+service, perilakunya sebagai layer, lalu menyusun semuanya dengan blok
+`provide`.
+
+## Pasang Blood
+
+Bloodlust butuh Blood `0.0.28`. Cara pasang ada di situs resmi Blood:
+
+```sh title="Terminal"
+curl -fsSL https://blood-lang.org/install.sh | sh
+export PATH="$HOME/.blood/bin:$PATH"
+blood --version
+```
+
+## Buat proyek
+
+```sh title="Terminal"
+git clone https://github.com/Bloodlust-Hub/bloodlust.git
+cd bloodlust
+blood test
+```
+
+Repo framework adalah workspace Blood. Package utamanya ada di
+`packages/bloodlust`, contoh yang ikut teruji ada di `examples/`.
+
+## Contoh terkecil yang jalan
+
+```text title="main.blood"
+namespace app
+
+@derive(std.Json, Eq, Show)
+pub struct Note {
+    pub id: i64,
+    pub text: str,
+}
+
+@derive(http.Api)
+pub service Notes {
+    @http.get(path: "/health", public: true)
+    fn health() -> str
+
+    @http.get(path: "/notes")
+    fn list() -> Vec<Note>
+}
+
+layer Notes.Live: Notes {
+    fn health() -> str { "ok" }
+    fn list() -> Vec<Note> { [] }
+}
+
+pub fn main() fails { std.sys.IoError, http.RouteConflict } {
+    provide { std.sys.Host, Notes.Live, Notes.Http.App } {
+        http.serve(8080u16)?
+    }
+}
+```
+
+Jalankan servernya, lalu buka `http://127.0.0.1:8080/notes`. Spesifikasi
+OpenAPI ada di `/openapi.json`, halaman interaktifnya di `/docs`.
+
+<Cards>
+  <Card title="REST API dengan SQLite" href="/docs/rest-api" description="CRUD produk, tabel dibuat saat startup" />
+  <Card title="Authentication" href="/docs/authentication" description="Register, login, dan JWT di SQLite" />
+  <Card title="Changelog" href="/docs/changelog" description="Catatan rilis 0.0.1" />
+</Cards>
