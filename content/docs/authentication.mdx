@@ -1,17 +1,27 @@
 ---
 title: Authentication
-description: Register, login, and /auth/me with JWT
+description: Register, login, and /auth/me with JWT (0.0.3)
 ---
 
 This example lives in `examples/authentication`. Passwords are stored as
 Argon2id hashes with a random salt, never as plaintext. Login returns an
-HS256 JWT that lasts one hour.
+HS256 JWT that lasts one hour. The issuer and audience are both
+`hemorva`.
+
+Since `0.0.3` the `users` table is created by a versioned migration
+(`sql.migrate`, version 1). The pool is pinned in `main` with two WAL
+readers and a 5 second busy timeout.
 
 ## Endpoints
 
 - `POST /auth/register` — sign up, replies `201`. Duplicate email replies `409`.
 - `POST /auth/login` — sign in, replies a `Bearer` token.
 - `GET /auth/me` — current profile. Missing or bad token replies `401`.
+
+Registration is rejected with `422` for an empty email or a password
+shorter than 8 characters. Login for an unknown email replies `401`,
+the same as a wrong password, so the response does not reveal which
+emails exist.
 
 ## Run it
 
@@ -22,9 +32,15 @@ JWT_SECRET=replace-with-32-random-bytes DB_PATH=./auth.db blood run
 
 The server listens on `127.0.0.1:8081`.
 
+```sh title="Terminal"
+curl -X POST http://127.0.0.1:8081/auth/register -H 'Content-Type: application/json' -d '{"email":"ada@example.com","password":"secret123"}'
+curl -X POST http://127.0.0.1:8081/auth/login -H 'Content-Type: application/json' -d '{"email":"ada@example.com","password":"secret123"}'
+```
+
 ## Secret
 
 `JWT_SECRET` must be at least 32 bytes. When the variable is empty, the
 server generates a random per-process secret — tokens issued before a
-restart stop working. Keep the real secret in the environment only,
-never in the repo.
+restart stop working. With the same secret and database, a restart
+keeps existing tokens valid. Keep the real secret in the environment
+only, never in the repo.
