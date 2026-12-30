@@ -1,15 +1,16 @@
 ---
 title: Quick start
-description: Jalan pertama dengan Bloodlust di Blood 0.0.28
+description: First steps with Bloodlust on Blood 0.0.28
 ---
 
-Bloodlust adalah framework HTTP untuk Blood. Kamu menulis endpoint sebagai
-service, perilakunya sebagai layer, lalu menyusun semuanya dengan blok
-`provide`.
+Bloodlust is an HTTP framework for Blood. You declare endpoints as a
+service, put the behavior in a layer, and compose everything with a
+`provide` block.
 
-## Pasang Blood
+## Install Blood
 
-Bloodlust butuh Blood `0.0.28`. Cara pasang ada di situs resmi Blood:
+Bloodlust needs Blood `0.0.28`. The installer lives on the official
+Blood site:
 
 ```sh title="Terminal"
 curl -fsSL https://blood-lang.org/install.sh | sh
@@ -17,7 +18,7 @@ export PATH="$HOME/.blood/bin:$PATH"
 blood --version
 ```
 
-## Buat proyek
+## Get the code
 
 ```sh title="Terminal"
 git clone https://github.com/Bloodlust-Hub/bloodlust.git
@@ -25,10 +26,10 @@ cd bloodlust
 blood test
 ```
 
-Repo framework adalah workspace Blood. Package utamanya ada di
-`packages/bloodlust`, contoh yang ikut teruji ada di `examples/`.
+The framework repo is a Blood workspace. The main package is in
+`packages/bloodlust`; tested examples live in `examples/`.
 
-## Contoh terkecil yang jalan
+## Smallest working example
 
 ```text title="main.blood"
 namespace app
@@ -60,11 +61,11 @@ pub fn main() fails { std.sys.IoError, http.RouteConflict } {
 }
 ```
 
-Jalankan servernya, lalu buka `http://127.0.0.1:8080/notes`. Spesifikasi
-OpenAPI ada di `/openapi.json`, halaman interaktifnya di `/docs`.
+Run the server, then open `http://127.0.0.1:8080/notes`. The OpenAPI
+spec is at `/openapi.json` and the interactive page is at `/docs`.
 
 <Cards>
-  <Card title="REST API dengan SQLite" href="/docs/rest-api" description="CRUD produk, tabel dibuat saat startup" />
-  <Card title="Authentication" href="/docs/authentication" description="Register, login, dan JWT di SQLite" />
-  <Card title="Changelog" href="/docs/changelog" description="Catatan rilis 0.0.1" />
+  <Card title="REST API with SQLite" href="/docs/rest-api" description="Product CRUD; the table is created at startup" />
+  <Card title="Authentication" href="/docs/authentication" description="Register, login, and JWT on SQLite" />
+  <Card title="Changelog" href="/docs/changelog" description="Release notes for 0.0.1" />
 </Cards>

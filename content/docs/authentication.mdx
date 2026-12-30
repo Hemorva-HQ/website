@@ -1,30 +1,30 @@
 ---
 title: Authentication
-description: Register, login, dan /auth/me dengan JWT
+description: Register, login, and /auth/me with JWT
 ---
 
-Contoh ini ada di `examples/authentication`. Password disimpan sebagai hash
-Argon2id dengan salt acak, bukan teks biasa. Login mengembalikan JWT HS256
-yang berlaku satu jam.
+This example lives in `examples/authentication`. Passwords are stored as
+Argon2id hashes with a random salt, never as plaintext. Login returns an
+HS256 JWT that lasts one hour.
 
-## Endpoint
+## Endpoints
 
-- `POST /auth/register` — daftar, balas `201`. Email yang sama dua kali `409`.
-- `POST /auth/login` — masuk, balas token `Bearer`.
-- `GET /auth/me` — profil user saat ini. Tanpa token atau token salah `401`.
+- `POST /auth/register` — sign up, replies `201`. Duplicate email replies `409`.
+- `POST /auth/login` — sign in, replies a `Bearer` token.
+- `GET /auth/me` — current profile. Missing or bad token replies `401`.
 
-## Jalankan
+## Run it
 
 ```sh title="Terminal"
-cd bloodlust/examples/authentication
-JWT_SECRET=ganti-dengan-32-byte-acak DB_PATH=./auth.db blood run
+cd examples/authentication
+JWT_SECRET=replace-with-32-random-bytes DB_PATH=./auth.db blood run
 ```
 
-Server mendengarkan di `127.0.0.1:8081`.
+The server listens on `127.0.0.1:8081`.
 
 ## Secret
 
-`JWT_SECRET` harus paling sedikit 32 byte. Bila variabel ini kosong,
-server membuat secret acak per proses — token yang diterbitkan sebelum
-restart menjadi tidak berlaku. Simpan secret asli hanya di variabel
-lingkungan, jangan di repo.
+`JWT_SECRET` must be at least 32 bytes. When the variable is empty, the
+server generates a random per-process secret — tokens issued before a
+restart stop working. Keep the real secret in the environment only,
+never in the repo.
