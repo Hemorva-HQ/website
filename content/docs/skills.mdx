@@ -1,0 +1,25 @@
+---
+title: Skills
+description: Install the Hemorva agent skill with npx skills, or copy it manually
+---
+
+Coding agents can install the Hemorva skill with the `skills` CLI:
+
+```sh title="Terminal"
+npx skills add Hemorva-HQ/skills --skill hemorva
+```
+
+The skill covers derived services, layers, `provide` composition, the
+middleware wrappers, SQLite migrations, the JWT auth shape, and the
+public `blood pkg add github:Hemorva-HQ/hemorva@v0.1.1` consumption path.
+
+Manual install works too. Copy the skill folder into your agent's skills
+directory, for example `~/.agents/skills/hemorva/` or
+`~/.config/opencode/skills/hemorva/`. The two `.blood` files in the folder
+are the hello-world example the skill points at. They are references, not
+a package.
+
+Blood's own `blood` skill covers the language. This `hemorva` skill covers
+Hemorva on top of it: services, layers, middleware, config, and serving.
+
+Source: [`Hemorva-HQ/skills`](https://github.com/Hemorva-HQ/skills).

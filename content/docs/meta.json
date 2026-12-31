@@ -2,6 +2,11 @@
   "title": "Docs",
   "pages": [
     "index",
+    "--- Concepts ---",
+    "concepts",
+    "api-reference",
+    "skills",
+    "--- Guides ---",
     "hello-world",
     "errors",
     "rest-api",
@@ -9,6 +14,8 @@
     "middleware",
     "scaffold",
     "testing",
+    "examples",
+    "--- Reference ---",
     "limitations",
     "changelog"
   ]

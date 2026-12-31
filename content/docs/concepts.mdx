@@ -1,0 +1,85 @@
+---
+title: Concepts
+description: Service, layer, provide, routing, requests, responses, and Blood capabilities behind Hemorva
+---
+
+Hemorva has one composition pattern. Learn that pattern and the rest of the
+docs are variations on it.
+
+## Service, layer, and provide
+
+Endpoints are declared on a `@derive(http.Api)` service. Behavior lives in a
+`layer` that implements the service. `main` composes both in a `provide`
+block:
+
+```text title="main.blood"
+@derive(http.Api)
+pub service Notes {
+    @http.get(path: "/notes")
+    fn list() -> Vec<Note>
+}
+
+layer Notes.Live: Notes {
+    fn list() -> Vec<Note> { [] }
+}
+
+pub fn main() fails { std.sys.IoError, http.RouteConflict } {
+    provide { std.sys.Host, Notes.Live, Notes.Http.App } {
+        http.serve(8080u16)?
+    }
+}
+```
+
+The derive layer generates the HTTP app, typed client, and OpenAPI contract
+for the service. You do not register routes by hand.
+
+## Routing
+
+Routes come from attributes on the service. Path parameters use typed
+segments such as `{id}`. Two routes that claim the same method and path fail
+while the router compiles, before the socket accepts traffic.
+
+```text title="main.blood"
+@http.get(path: "/notes/{id}")
+fn get(id: i64) -> Note
+```
+
+Route groups are upstream `prefix`/`mount` features. Hemorva 0.1.1 has no
+group facade. See [Limitations](/docs/limitations).
+
+## Requests
+
+Path, query, header, and body values bind from attributes:
+
+- `@http.query_params(q)` binds query values to service parameters.
+- `@http.headers(authorization: "Authorization")` binds a named header.
+- `@http.body(draft)` decodes the JSON body into the named value.
+
+Query parameters are `Option`. A missing key is `.None`; `?q=` is
+`.Some("")`; `?q=milk` is `.Some("milk")`. See [Hello world](/docs/hello-world)
+for the worked example.
+
+## Responses and errors
+
+Handlers return values. A plain return is encoded by the derive layer.
+`http.With<T>` carries a status and headers with the body.
+
+Failures are typed. Declare them in `fails { ApiErr }` and map them with one
+`impl http.Status` for the error type. See [Errors and responses](/docs/errors).
+
+## Middleware
+
+Middleware are `http.App` wrappers. They forward `routes` to the inner app
+and either answer early or transform the response. Execution order is the
+order in `provide`, outside in. See [Middleware](/docs/middleware).
+
+## Packages, namespaces, caps, and grants
+
+`blood pkg add` registers a package in `package.blood`. The package name
+becomes its namespace in code, so you call `hemorva.CorsApp` and
+`http.serve(...)` directly. There is no per-file package import.
+
+Packages declare capabilities. Direct dependencies carry caps on their `Dep`.
+Transitive dependencies need grants for the capabilities they receive. Copy
+what `pkg add` prints, then run `blood pkg lock`. See
+[Quick start](/docs) for the working manifest.

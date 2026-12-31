@@ -1,0 +1,19 @@
+---
+title: Examples
+description: Checked-in Hemorva examples, with what each one proves
+---
+
+The framework repo ships four examples. Each one is a normal Blood project
+you can run, test, and copy from. Start with the smallest that covers your
+need.
+
+<Cards>
+  <Card title="Hello world" href="/docs/hello-world" description="Derived service, in-memory layer, query params, With responses, and DocsApp. No database." />
+  <Card title="REST API with SQLite" href="/docs/rest-api" description="Product CRUD on SQLite. The schema is created by a versioned migration." />
+  <Card title="Authentication" href="/docs/authentication" description="Register, login, and /auth/me on SQLite with Argon2id and a one-hour JWT." />
+  <Card title="Middleware" href="/docs/middleware" description="CORS, request IDs, logging, config, and graceful serving together." />
+</Cards>
+
+Not in `0.1.1`: PostgreSQL, cache, queues, workers, WebSocket, storage,
+and deployment guides. Those are later milestones in the architecture
+document, not bundled examples. See [Limitations](/docs/limitations).
