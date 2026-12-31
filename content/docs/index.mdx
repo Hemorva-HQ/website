@@ -40,8 +40,29 @@ blood pkg add github:Hemorva-HQ/hemorva@v0.1.0
 ```
 
 Then copy the grants that `pkg add` prints into your `package.blood`
-(in a workspace, grants go in `workspace.blood`). There is no central
-registry; the tag pins the version.
+(in a workspace, grants go in `workspace.blood`). Your own code names
+`http.*`, so declare `http` directly as well:
+
+```text title="package.blood"
+Package {
+    name: "shop"
+    version: "0.1.0"
+    entry: "shop.main"
+    deps: [
+        Dep { name: "http", source: .Blood, caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler] }
+        Dep { name: "hemorva", source: .Git { url: "https://github.com/Hemorva-HQ/hemorva.git", tag: "v0.1.0" }, caps: [.Clock, .Db, .Env, .Fs, .Net, .Process, .Random, .Scheduler, .Stdio] }
+    ]
+    grants: [
+        Grant { via: ["hemorva", "http", "schedule"], source: .Blood, caps: [.Clock] }
+        Grant { via: ["hemorva", "http", "tls"], source: .Blood, caps: [.Fs] }
+        Grant { via: ["hemorva", "http", "tls.io"], source: .Blood, caps: [.Fs, .Net] }
+    ]
+}
+```
+
+Do not grant `hemorva -> http` itself once `http` is direct;
+`blood pkg lock` will reject it. There is no central registry; the
+tag pins the version.
 
 ## Smallest working example
 
