@@ -25,7 +25,7 @@ layer Notes.Live: Notes {
 
 pub fn main() fails { std.sys.IoError, http.RouteConflict } {
     provide { std.sys.Host, Notes.Live, Notes.Http.App } {
-        http.serve(8080u16)?
+        http.serve(4004u16)?
     }
 }
 ```

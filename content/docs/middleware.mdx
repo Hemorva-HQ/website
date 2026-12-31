@@ -27,7 +27,7 @@ provide {
     std.Log.Null,
     DocsApp,
 } {
-    http.serve(8080u16)?
+    http.serve(4004u16)?
 }
 ```
 
@@ -50,7 +50,7 @@ real output, provide a sink layer from the `log` package.
 
 ## Config
 
-`hemorva.server_config()` reads `PORT` (default `8080`, valid range
+`hemorva.server_config()` reads `PORT` (default `4004`, valid range
 1..=65535) and `DB_PATH` (default `data.db`) from the environment. It
 fails with `ConfigError` before anything is served. Invalid values
 stop startup.
@@ -85,6 +85,9 @@ pub fn main() fails { std.sys.IoError, http.RouteConflict, hemorva.ConfigError }
 
 Invalid `PORT` or `DB_PATH` values fail at `server_config()` before
 the listener opens.
+
+If you relied on the old default of `8080`, set `PORT` explicitly. The
+default changed to `4004` in `0.1.2`.
 
 ## Not in 0.1.1
 

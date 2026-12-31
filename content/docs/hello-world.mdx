@@ -15,9 +15,9 @@ blood test
 blood run
 ```
 
-The server listens on `127.0.0.1:8080`. Open
-`http://127.0.0.1:8080/docs` for the interactive page, or
-`http://127.0.0.1:8080/openapi.json` for the spec.
+The server listens on `127.0.0.1:4004`. Open
+`http://127.0.0.1:4004/docs` for the interactive page, or
+`http://127.0.0.1:4004/openapi.json` for the spec.
 
 ## Declare the service
 
@@ -69,8 +69,8 @@ Handlers return values. There is no `ctx` object to write to.
 ```text title="main.blood"
 pub fn main() fails { std.sys.IoError, http.RouteConflict } {
     provide { std.sys.Host, Notes.Memory, Notes.Http.App, DocsApp } {
-        std.sys.Stdio.eprintln("listening on http://127.0.0.1:8080/docs")
-        http.serve(8080u16)?
+        std.sys.Stdio.eprintln("listening on http://127.0.0.1:4004/docs")
+        http.serve(4004u16)?
     }
 }
 ```
@@ -83,10 +83,10 @@ traffic.
 ## Try it
 
 ```sh title="Terminal"
-curl -s http://127.0.0.1:8080/health
-curl -s -X POST http://127.0.0.1:8080/notes -H 'Content-Type: application/json' -d '{"text":"milk"}'
-curl -s "http://127.0.0.1:8080/notes?q=milk"
-curl -s "http://127.0.0.1:8080/notes?q=tea"
+curl -s http://127.0.0.1:4004/health
+curl -s -X POST http://127.0.0.1:4004/notes -H 'Content-Type: application/json' -d '{"text":"milk"}'
+curl -s "http://127.0.0.1:4004/notes?q=milk"
+curl -s "http://127.0.0.1:4004/notes?q=tea"
 ```
 
 An empty `text` is rejected with `422`. See

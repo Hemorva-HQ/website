@@ -26,7 +26,7 @@ base of your app. That repo holds the framework package source.
 ```sh title="Terminal"
 blood new my-api --name my_api
 cd my-api
-blood pkg add github:Hemorva-HQ/hemorva@v0.1.1
+blood pkg add github:Hemorva-HQ/hemorva@v0.1.2
 ```
 
 Pin the exact release tag. On Blood `0.0.28`, `@latest` does not track
@@ -45,11 +45,11 @@ Then copy the grants that `pkg add` prints into your `package.blood`
 ```text title="package.blood"
 Package {
     name: "shop"
-    version: "0.1.1"
+    version: "0.1.2"
     entry: "shop.main"
     deps: [
         Dep { name: "http", source: .Blood, caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler] }
-        Dep { name: "hemorva", source: .Git { url: "https://github.com/Hemorva-HQ/hemorva.git", tag: "v0.1.1" }, caps: [.Clock, .Db, .Env, .Fs, .Net, .Process, .Random, .Scheduler, .Stdio] }
+        Dep { name: "hemorva", source: .Git { url: "https://github.com/Hemorva-HQ/hemorva.git", tag: "v0.1.2" }, caps: [.Clock, .Db, .Env, .Fs, .Net, .Process, .Random, .Scheduler, .Stdio] }
     ]
     grants: [
         Grant { via: ["hemorva", "http", "schedule"], source: .Blood, caps: [.Clock] }
@@ -90,12 +90,12 @@ layer Notes.Live: Notes {
 
 pub fn main() fails { std.sys.IoError, http.RouteConflict } {
     provide { std.sys.Host, Notes.Live, Notes.Http.App } {
-        http.serve(8080u16)?
+        http.serve(4004u16)?
     }
 }
 ```
 
-Run the server, then open `http://127.0.0.1:8080/notes`. The OpenAPI
+Run the server, then open `http://127.0.0.1:4004/notes`. The OpenAPI
 spec is at `/openapi.json` and the interactive page is at `/docs`.
 
 The scaffold wrapper on the [Scaffold](/docs/scaffold) page does the
@@ -153,5 +153,5 @@ with `src: "."`), so other projects can consume it directly with
   <Card title="REST API with SQLite" href="/docs/rest-api" description="Product CRUD; the schema is created by a versioned migration" />
   <Card title="Authentication" href="/docs/authentication" description="Register, login, and JWT on SQLite" />
   <Card title="Scaffold a project" href="/docs/scaffold" description="The manual path, plus the optional tools/hemorva-create wrapper" />
-  <Card title="Changelog" href="/docs/changelog" description="Release notes for 0.1.1" />
+  <Card title="Changelog" href="/docs/changelog" description="Release notes for 0.1.2" />
 </Cards>

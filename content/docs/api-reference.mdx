@@ -36,7 +36,7 @@ Use it in `provide`:
 
 ```text
 provide { std.sys.Host, Notes.Live, Notes.Http.App, hemorva.CorsApp(http.CorsConfig { allow_origins: ["http://127.0.0.1:3000"] }) } {
-    http.serve(8080u16)?
+    http.serve(4004u16)?
 }
 ```
 
@@ -103,7 +103,7 @@ pub struct ServerConfig {
 }
 ```
 
-`port` comes from `PORT` (default `8080`, valid range `1..=65535`).
+`port` comes from `PORT` (default `4004`, valid range `1..=65535`).
 `db_path` comes from `DB_PATH` (default `data.db`) and must not be empty.
 
 ## `server_config()`

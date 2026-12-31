@@ -31,13 +31,13 @@ cd examples/rest-api
 DB_PATH=./data.db blood run
 ```
 
-The server listens on `127.0.0.1:8080`. Open
-`http://127.0.0.1:8080/docs` to try the endpoints in the browser.
+The server listens on `127.0.0.1:4004`. Open
+`http://127.0.0.1:4004/docs` to try the endpoints in the browser.
 
 ```sh title="Terminal"
-curl -X POST http://127.0.0.1:8080/api/products -H 'Content-Type: application/json' -d '{"name":"kopi","price":15000,"stock":10}'
-curl http://127.0.0.1:8080/api/products
-curl http://127.0.0.1:8080/api/products/999
+curl -X POST http://127.0.0.1:4004/api/products -H 'Content-Type: application/json' -d '{"name":"kopi","price":15000,"stock":10}'
+curl http://127.0.0.1:4004/api/products
+curl http://127.0.0.1:4004/api/products/999
 ```
 
 ## Schema note
