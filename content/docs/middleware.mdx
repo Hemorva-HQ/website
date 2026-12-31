@@ -62,8 +62,34 @@ stop startup instead of being silently replaced.
 and drains in-flight requests within `ServeOptions.drain_ms` (5000 by
 default). Use plain `http.serve(port)` when you do not need it.
 
+A complete `main` that uses config, graceful serving, and all three
+wrappers together:
+
+```text title="main.blood"
+pub fn main() fails { std.sys.IoError, http.RouteConflict, hemorva.ConfigError } {
+    provide {
+        std.sys.Host,
+        Notes.Memory,
+        Notes.Http.App,
+        hemorva.CorsApp(cors_config()),
+        hemorva.RequestIdApp,
+        hemorva.LoggerApp,
+        std.Log.Null,
+        DocsApp,
+    } {
+        let cfg = hemorva.server_config()?
+        std.sys.Stdio.eprintln("listening on http://127.0.0.1:${cfg.port}/docs")
+        hemorva.serve_graceful(cfg.port)?
+    }
+}
+```
+
+Invalid `PORT` or `DB_PATH` values fail at `server_config()` before
+the listener opens.
+
 ## Not in 0.1.0
 
 Timeouts, body limits as Hemorva promises, security headers beyond
 CORS, and rate limiting are not part of this release. The upstream
-`http` server config still applies.
+`http` server config still applies. The full list lives on
+[Limitations](/docs/limitations).
