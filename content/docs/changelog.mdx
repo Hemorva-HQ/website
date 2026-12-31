@@ -3,6 +3,16 @@ title: Changelog
 description: Hemorva release notes
 ---
 
+## 0.1.1
+
+Documentation patch release.
+
+- Explains how Blood packages work: `blood pkg add` registers the package in `package.blood`, then the package name is its namespace in code (`hemorva.CorsApp`). There is no per-file package import.
+- Public examples now point at `blood pkg add github:Hemorva-HQ/hemorva@v0.1.1`.
+- No public API or runtime behaviour change from `0.1.0`.
+
+Tested pair: Hemorva `0.1.1` with Blood `0.0.28`.
+
 ## 0.1.0
 
 First release meant for public use.

@@ -3,7 +3,7 @@ import { Tabs } from '@base-ui/react/tabs';
 
 const terminalCmd = `blood new my-api --name my_api
 cd my-api
-blood pkg add github:Hemorva-HQ/hemorva@v0.1.0
+blood pkg add github:Hemorva-HQ/hemorva@v0.1.1
 # write your service, layer, and provide block in main.blood
 blood run
 # open http://127.0.0.1:8080/docs`;

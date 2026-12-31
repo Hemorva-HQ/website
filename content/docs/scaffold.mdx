@@ -13,11 +13,14 @@ Blood project you own.
 ```sh title="Terminal"
 blood new my-api --name my_api
 cd my-api
-blood pkg add github:Hemorva-HQ/hemorva@v0.1.0
+blood pkg add github:Hemorva-HQ/hemorva@v0.1.1
 ```
 
 Then apply the manifest and grants shown under
-[Quick start](/docs), write your code in `main.blood`, and run
+[Quick start](/docs). `blood pkg add` registers the package in
+`package.blood`; the package name is then its namespace in code, so you
+call `hemorva.CorsApp` or `hemorva.server_config()` directly. There is
+no per-file package import to write. Write your code in `main.blood`, and run
 `blood test` or `blood run`.
 
 ## Optional wrapper: tools/hemorva-create

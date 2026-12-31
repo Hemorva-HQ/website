@@ -26,12 +26,17 @@ base of your app. That repo holds the framework package source.
 ```sh title="Terminal"
 blood new my-api --name my_api
 cd my-api
-blood pkg add github:Hemorva-HQ/hemorva@v0.1.0
+blood pkg add github:Hemorva-HQ/hemorva@v0.1.1
 ```
 
 Pin the exact release tag. On Blood `0.0.28`, `@latest` does not track
 new releases. Blood resolves it as the literal tag `latest`, so the
 command fails unless the repo has a tag with that name.
+
+`blood pkg add` registers the package in `package.blood`. Blood has no
+per-file package import such as `import { Hono } from "hono"` or a Go-style
+import block. The package name becomes its namespace, so code calls
+`hemorva.CorsApp`, `hemorva.server_config()`, and `http.serve(...)` directly.
 
 Then copy the grants that `pkg add` prints into your `package.blood`
 (in a workspace, grants go in `workspace.blood`). Your own code names
@@ -40,11 +45,11 @@ Then copy the grants that `pkg add` prints into your `package.blood`
 ```text title="package.blood"
 Package {
     name: "shop"
-    version: "0.1.0"
+    version: "0.1.1"
     entry: "shop.main"
     deps: [
         Dep { name: "http", source: .Blood, caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler] }
-        Dep { name: "hemorva", source: .Git { url: "https://github.com/Hemorva-HQ/hemorva.git", tag: "v0.1.0" }, caps: [.Clock, .Db, .Env, .Fs, .Net, .Process, .Random, .Scheduler, .Stdio] }
+        Dep { name: "hemorva", source: .Git { url: "https://github.com/Hemorva-HQ/hemorva.git", tag: "v0.1.1" }, caps: [.Clock, .Db, .Env, .Fs, .Net, .Process, .Random, .Scheduler, .Stdio] }
     ]
     grants: [
         Grant { via: ["hemorva", "http", "schedule"], source: .Blood, caps: [.Clock] }
@@ -137,5 +142,5 @@ with `src: "."`), so other projects can consume it directly with
   <Card title="REST API with SQLite" href="/docs/rest-api" description="Product CRUD; the schema is created by a versioned migration" />
   <Card title="Authentication" href="/docs/authentication" description="Register, login, and JWT on SQLite" />
   <Card title="Scaffold a project" href="/docs/scaffold" description="The manual path, plus the optional tools/hemorva-create wrapper" />
-  <Card title="Changelog" href="/docs/changelog" description="Release notes for 0.1.0" />
+  <Card title="Changelog" href="/docs/changelog" description="Release notes for 0.1.1" />
 </Cards>
