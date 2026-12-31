@@ -1,0 +1,72 @@
+---
+title: Testing
+description: Loopback clients, TestServer, and raw calls without sockets
+---
+
+Tests live in a sibling `main_tests.blood` next to `main.blood`. Blood
+runs them with `blood test`; no server socket is needed for any of the
+three patterns below.
+
+## Loopback typed client
+
+`http.Call.Loopback` hands requests from the derived typed client
+straight to the app under test. This is the form the examples use:
+
+```text title="main_tests.blood"
+test "note round trip via Loopback" {
+    provide { Notes.Memory, Notes.Http.App, http.Call.Loopback } {
+        let api = Notes.Http.Client { base: "http://local" }
+        let made = api.create(NoteDraft { text: "milk" })?
+        assert made.body.text == "milk"
+        assert api.list(.None)?.len() == 1u64
+    }
+}
+```
+
+Create returns `http.With<Note>`, so the body is `.body` on the typed
+client too. `?` in a test fails the test with that error.
+
+## TestServer for raw requests
+
+When you need exact headers, methods, or statuses, drive the real
+HTTP/1.1 pipeline in memory with `http.TestServer` and `http.TestReq`:
+
+```text title="main_tests.blood"
+provide { Notes.Memory, Notes.Http.App, http.Exchange.FromApp } {
+    let srv: http.TestServer = http.TestServer.new()?
+    let res = srv.call(http.TestReq.post("/notes").json(NoteDraft { text: "milk" }))
+    assert res.status == 201u16
+    let got: Note = res.json<Note>()?
+    assert got.text == "milk"
+}
+```
+
+`TestReq.json(value)` encodes the body as JSON. `TestRes.json::<T>()`
+decodes a typed response. Authentication tests use this pattern to send
+`Authorization` headers and assert `401`/`409`/`422` mappings.
+
+## Raw calls
+
+For a quick check without a test server, `http.call` dispatches one
+synthetic request against the provided app:
+
+```text title="main_tests.blood"
+let res: http.Response = http.call(.Get, "/health", "Origin: https://example.com")
+assert res.status == 200u16
+assert res.header("Access-Control-Allow-Origin") == .Some("https://example.com")
+```
+
+Headers are passed as lines (`"Name: value\\r\\nName2: value2"`); the
+body is the fourth argument. This is what the middleware tests use to
+check CORS preflight without opening a socket.
+
+## Running
+
+```sh title="Terminal"
+blood test
+blood check
+blood lint
+```
+
+Build before you commit: `blood build` inside a member package
+directory. The workspace root has no build entry.

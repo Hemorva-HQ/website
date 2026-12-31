@@ -1,0 +1,63 @@
+---
+title: Scaffold a project
+description: Create a Hemorva app with tools/hemorva-create
+---
+
+The framework repo ships a small wrapper, `tools/hemorva-create`. It runs
+`blood new`, copies a tested example into the new folder, writes the
+manifest and grants, locks dependencies, and prints the next steps. It
+does not hide anything: the result is a normal Blood project you own.
+
+## Create
+
+```sh title="Terminal"
+hemorva/tools/hemorva-create my-api --template hello-world --verify
+cd my-api
+blood run
+```
+
+On a cloned repo, run it from the repo root. `--verify` runs
+`blood check` and `blood test` in the new project before reporting
+success.
+
+## Templates
+
+| Flag | Source example | What you get |
+|---|---|---|
+| `--template hello-world` (default) | `examples/hello-world` | Derived service, in-memory layer, `DocsApp`. No database. |
+| `--template rest-api` or `--db sqlite` | `examples/rest-api` | Product CRUD on SQLite, versioned migration. |
+| `--template auth` or `--auth` | `examples/authentication` | Register/login/`/auth/me`, Argon2id and JWT. |
+
+`--name PKG` sets the package name. Without it, the folder name is
+sanitized (`my-api` becomes `my_notes` style identifiers with dashes
+turned into underscores).
+
+## What it writes
+
+```text title="project layout"
+my-api/
+|-- package.blood        <- deps, caps, and grants for the template
+|-- package.lock         <- written by blood pkg lock
+|-- main.blood           <- service, layer, DocsApp, and main
+|-- main_tests.blood     <- tests next to the sources
+|-- .env.example         <- variables the template reads, no real secrets
+`-- README.md            <- how to run, check, and test it
+```
+
+The generated `package.blood` already contains the grants the template
+needs, which is why `blood pkg lock` succeeds without manual edits.
+
+## Manual path
+
+You do not need the wrapper. The supported manual path is the same
+underneath:
+
+```sh title="Terminal"
+blood new my-api --name my_api
+cd my-api
+blood pkg add github:Hemorva-HQ/hemorva@v0.1.0
+```
+
+Then apply the manifest and grants shown under
+[Quick start](/docs). The wrapper only saves the typing and the lock
+step; it changes nothing about the resulting project structure.

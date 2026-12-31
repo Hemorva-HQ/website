@@ -1,0 +1,82 @@
+---
+title: Errors and responses
+description: Typed errors, status mapping, and With responses
+---
+
+Hemorva handlers do not write responses by hand. They return a value, or
+fail with a typed error declared in `fails`. The derive layer turns both
+into an HTTP response.
+
+## Declare errors on the service
+
+```text title="main.blood"
+@derive(Copy)
+pub enum ApiErr {
+    NotFound,
+    Validation,
+    Internal,
+}
+
+@derive(http.Api)
+pub service Notes {
+    @http.get(path: "/notes/{id}")
+    fn get(id: i64) -> Note fails { ApiErr }
+}
+```
+
+Fail with a variant in the layer:
+
+```text title="main.blood"
+if draft.text.is_empty() {
+    fail ApiErr.Validation
+}
+```
+
+## Map errors to status codes
+
+One `impl http.Status` per error type decides the status:
+
+```text title="main.blood"
+impl http.Status for ApiErr {
+    fn status(e: Self) -> u16 {
+        match e {
+            ApiErr.NotFound => 404u16,
+            ApiErr.Validation => 422u16,
+            ApiErr.Internal => 500u16,
+        }
+    }
+}
+```
+
+The mapping is scoped to the failing handler. Internal details in your
+error payloads are not leaked into the response by the derive layer.
+
+Upstream errors keep their usual answers without any mapping: a body
+that is not valid JSON for the target type answers `422`, a missing
+route answers `404`, and a wrong method answers `405`.
+
+## Responses with status and headers
+
+Return `http.With<T>` when the success response needs more than the
+route's default status:
+
+```text title="main.blood"
+@http.post(path: "/notes", status: 201)
+@http.body(draft)
+fn create(draft: NoteDraft) -> http.With<Note> fails { ApiErr }
+```
+
+```text title="main.blood"
+http.With.created(made.clone()).with_header("X-Note-Id", "${made.id}")
+```
+
+`http.With.created(x)` sets status `201`. `.with_header(name, value)`
+adds a header. The body is the value inside the wrapper. A plain return
+value still works; the route attribute's `status:` sets its status.
+
+## Escape hatch
+
+When a handler truly needs the raw request or response, declare an
+`@http.request(req)` parameter or implement an `http.App` layer. Most
+handlers should not need either: values in, values or typed failures
+out.

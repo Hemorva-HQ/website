@@ -1,0 +1,44 @@
+---
+title: Limitations
+description: What Hemorva 0.1.0 does not do yet
+---
+
+This page collects the boundaries of `0.1.0` in one place. None of these
+are surprises in shipped behavior; they are simply not promised yet.
+
+## Middleware
+
+- Timeouts and body limits are controlled by the upstream `http` server
+  config, not by a Hemorva promise.
+- Security headers beyond CORS, CSRF handling for cookie flows, and
+  rate limiting are not included.
+- Logging emits one event per request with `method` and `status` only.
+  Structured spans and sinks beyond the provided `std.Log` layers are
+  your composition, not a built-in dashboard.
+
+## API and schemas
+
+- The OpenAPI document is summary-level: paths, operations, and success
+  statuses. Request and response schemas are not generated from your
+  types in `0.1.0`.
+- Query parameters support `@http.query_params` and
+  `@http.query_struct`. Route groups are upstream `prefix`/`mount`
+  features; there is no Hemorva group facade yet.
+- There is no fluent builder. Composition is `provide` blocks.
+
+## Data and runtime
+
+- SQLite is the supported example database. PostgreSQL, workers,
+  queues, schedulers, events, realtime, and storage arrive in later
+  optional packages.
+- Transactions inside HTTP handlers and streaming bodies are upstream
+  capabilities that Hemorva does not wrap yet.
+
+## Security
+
+- Blood crypto and TLS are unaudited pre-alpha code. The authentication
+  example proves the shape of the integration; it is not a production
+  auth system.
+- Password hashing in the example uses fast test parameters. Production
+  deployments need RFC 9106 parameters and a reviewed backend, and TLS
+  should terminate at a mature proxy until Blood TLS matures.

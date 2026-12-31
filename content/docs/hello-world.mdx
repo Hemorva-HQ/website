@@ -1,0 +1,92 @@
+---
+title: Hello world
+description: The smallest tested Hemorva service, from examples/hello-world
+---
+
+This page follows `examples/hello-world` in the framework repo. It is the
+shortest complete Hemorva app: a derived service, one in-memory layer, and
+the docs wrapper. No database and no authentication.
+
+## Run it
+
+```sh title="Terminal"
+cd examples/hello-world
+blood test
+blood run
+```
+
+The server listens on `127.0.0.1:8080`. Open
+`http://127.0.0.1:8080/docs` for the interactive page, or
+`http://127.0.0.1:8080/openapi.json` for the spec.
+
+## Declare the service
+
+Routes live on the service. Path, query, header, and body bindings are
+attributes, not registration calls.
+
+```text title="main.blood"
+@derive(http.Api)
+pub service Notes {
+    @http.get(path: "/health", public: true)
+    fn health() -> str
+
+    @http.get(path: "/notes")
+    @http.query_params(q)
+    fn list(q: Option<str>) -> Vec<Note> fails { ApiErr }
+
+    @http.post(path: "/notes", status: 201)
+    @http.body(draft)
+    fn create(draft: NoteDraft) -> http.With<Note> fails { ApiErr }
+}
+```
+
+## Query parameters
+
+`@http.query_params(q)` binds the service parameter `q` to the `q` query
+key. The handler receives `Option<str>`:
+
+- no `q` in the URL gives `.None` (list everything);
+- `?q=` gives `.Some("")` (filter by the empty string);
+- `?q=milk` gives `.Some("milk")`.
+
+That distinction is why the parameter is an `Option`, not a defaulted
+string. The test in `main_tests.blood` exercises all three cases.
+
+## Responses without a context object
+
+Handlers return values; there is no `ctx` to write to.
+
+- A plain return such as `Vec<Note>` is encoded by the derive layer.
+- `http.With<Note>` carries a status and headers with the body.
+  `http.With.created(note)` sets `201`; `.with_header("X-Note-Id", ...)`
+  adds a response header.
+- The route attribute `@http.post(..., status: 201)` sets the success
+  status when the handler returns a plain value.
+
+## Serve it
+
+```text title="main.blood"
+pub fn main() fails { std.sys.IoError, http.RouteConflict } {
+    provide { std.sys.Host, Notes.Memory, Notes.Http.App, DocsApp } {
+        std.sys.Stdio.eprintln("listening on http://127.0.0.1:8080/docs")
+        http.serve(8080u16)?
+    }
+}
+```
+
+`DocsApp` is a small `http.App` wrapper in the example. It forwards every
+route to the derived app and adds `/openapi.json` and `/docs`. Route
+conflicts fail while the router compiles, before the socket accepts
+traffic.
+
+## Try it
+
+```sh title="Terminal"
+curl -s http://127.0.0.1:8080/health
+curl -s -X POST http://127.0.0.1:8080/notes -H 'Content-Type: application/json' -d '{"text":"milk"}'
+curl -s "http://127.0.0.1:8080/notes?q=milk"
+curl -s "http://127.0.0.1:8080/notes?q=tea"
+```
+
+An empty `text` is rejected with `422`. See
+[Errors and responses](/docs/errors) for how that mapping works.
