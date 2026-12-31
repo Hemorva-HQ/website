@@ -10,7 +10,7 @@ import Layout from "@/layouts/Layout.astro";
       <a href="https://github.com/Hemorva-HQ/hemorva">github ↗</a>
     </nav>
 
-    <p class="bl-mark">HEMORVA</p>
+    <p class="bl-brand"><img class="bl-brand-mark" src="/logo.svg" alt="Hemorva" width="72" height="82" /><span class="bl-mark">HEMORVA</span></p>
     <h1 class="bl-lead">
       a <mark>minimalist</mark> HTTP framework for building APIs with Blood.<br />
       <mark>memory-safe</mark> by ownership, <mark>typed effects</mark> by layer.<br />
@@ -51,7 +51,10 @@ blood run
   .bl-nav { text-align: right; font-size: 14px; }
   .bl-nav a { color: #9a938e; text-decoration: none; margin: 0 8px; }
   .bl-nav a:hover { color: #ff3b4e; }
-  .bl-mark { font-size: 72px; letter-spacing: .04em; color: #ff3b4e; margin: 72px 0 28px; font-weight: 800; line-height: 1; }
+  .bl-brand { display: flex; align-items: center; gap: 20px; margin: 72px 0 28px; }
+  .bl-brand-mark { width: 72px; height: 82px; flex: none; }
+  .bl-mark { font-size: 72px; letter-spacing: .04em; color: #ff3b4e; margin: 0; font-weight: 800; line-height: 1; }
+  @media (max-width: 640px) { .bl-brand-mark { width: 52px; height: 59px; } .bl-mark { font-size: 52px; } }
   .bl-lead { font-size: 22px; font-weight: 400; line-height: 1.65; }
   .bl-lead mark { background: #c1121f; color: #fff; padding: 1px 6px; }
   .bl-warn { color: #9a938e; font-size: 15px; margin-top: 18px; }
