@@ -4,6 +4,7 @@
     "index",
     "rest-api",
     "authentication",
+    "middleware",
     "changelog"
   ]
 }

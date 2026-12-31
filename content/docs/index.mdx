@@ -26,9 +26,22 @@ cd hemorva
 blood test
 ```
 
-The framework repo is a Blood workspace. The main package is in
-`packages/hemorva`; tested examples live in `examples/`, starting with
-`examples/hello-world`.
+The framework repo is a Blood workspace. The main package is flat: it
+lives at the repo root (`package.blood` with `src: "."`), so other
+projects can consume it directly. Tested examples live in `examples/`,
+starting with `examples/hello-world`.
+
+## Use Hemorva from your own project
+
+From an empty Blood project:
+
+```sh title="Terminal"
+blood pkg add github:Hemorva-HQ/hemorva@v0.1.0
+```
+
+Then copy the grants that `pkg add` prints into your `package.blood`
+(in a workspace, grants go in `workspace.blood`). There is no central
+registry; the tag pins the version.
 
 ## Smallest working example
 
@@ -66,7 +79,8 @@ Run the server, then open `http://127.0.0.1:8080/notes`. The OpenAPI
 spec is at `/openapi.json` and the interactive page is at `/docs`.
 
 <Cards>
+  <Card title="Middleware" href="/docs/middleware" description="CORS, request IDs, logging, config, and graceful serving" />
   <Card title="REST API with SQLite" href="/docs/rest-api" description="Product CRUD; the schema is created by a versioned migration" />
   <Card title="Authentication" href="/docs/authentication" description="Register, login, and JWT on SQLite" />
-  <Card title="Changelog" href="/docs/changelog" description="Release notes for 0.0.4" />
+  <Card title="Changelog" href="/docs/changelog" description="Release notes for 0.1.0" />
 </Cards>
