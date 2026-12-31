@@ -1,0 +1,134 @@
+---
+title: API reference
+description: Public Hemorva symbols in main.blood, with needs, fails, caps, and examples
+---
+
+This page lists the public symbols exported by the `hemorva` package in
+`0.1.1`. Examples and local test helpers are not part of this API.
+
+Blood crypto and TLS remain unaudited pre-alpha. Do not use them in
+production.
+
+## `version()`
+
+Returns the package version string.
+
+```text
+pub fn version() -> str
+```
+
+Returns `"0.1.1"` for this release.
+
+## `CorsApp`
+
+`http.App` layer wrapper for CORS.
+
+```text
+pub layer CorsApp(move config: http.CorsConfig): http.App needs { http.App }
+```
+
+It answers preflight requests and stamps permitted responses. The default
+`http.CorsConfig` allows no origins. Pass explicit origins, or `["*"]` only
+for a public API without credentials. With credentials enabled, never use
+`"*"` .
+
+Use it in `provide`:
+
+```text
+provide { std.sys.Host, Notes.Live, Notes.Http.App, hemorva.CorsApp(http.CorsConfig { allow_origins: ["http://127.0.0.1:3000"] }) } {
+    http.serve(8080u16)?
+}
+```
+
+Needs: the inner `http.App`. Fails in `routes`: `http.RouteConflict`.
+
+## `RequestIdApp`
+
+`http.App` layer wrapper for request IDs.
+
+```text
+pub layer RequestIdApp: http.App needs { http.App, std.sys.Random }
+```
+
+It keeps a client-sent `X-Request-Id` or generates a 32-character hex id
+from `std.sys.Random`. Read the id back with `hemorva.request_id(req)`.
+
+Needs: the inner `http.App` and `std.sys.Random`, which requires the
+`.Random` capability on the consuming package.
+
+## `request_id(req)`
+
+Returns the `X-Request-Id` header from a request, or an empty string when
+the header is absent.
+
+```text
+pub fn request_id(req: http.Request) -> str
+```
+
+## `LoggerApp`
+
+`http.App` layer wrapper for request logging.
+
+```text
+pub layer LoggerApp: http.App needs { http.App, std.Log }
+```
+
+It emits one `std.Log` event per request with `method` and `status`
+fields. The caller provides the sink, for example `std.Log.Null` for
+silence or a sink layer from the `log` package.
+
+Needs: the inner `http.App` and `std.Log`. Providing the layer without a
+sink fails the check.
+
+## `ConfigError`
+
+Startup configuration errors returned by `server_config()`.
+
+```text
+@derive(Copy)
+pub enum ConfigError {
+    InvalidPort,
+    InvalidDbPath,
+}
+```
+
+## `ServerConfig`
+
+Validated startup configuration.
+
+```text
+pub struct ServerConfig {
+    pub port: u16,
+    pub db_path: str,
+}
+```
+
+`port` comes from `PORT` (default `8080`, valid range `1..=65535`).
+`db_path` comes from `DB_PATH` (default `data.db`) and must not be empty.
+
+## `server_config()`
+
+Reads and validates startup configuration from the environment.
+
+```text
+pub fn server_config() -> ServerConfig needs { std.sys.Env } fails { ConfigError }
+```
+
+Invalid values fail before anything is served. Needs `std.sys.Env`, which
+requires the `.Env` capability.
+
+## `serve_graceful(port)`
+
+Starts the HTTP server and drains in-flight requests on `SIGINT` or
+`SIGTERM`.
+
+```text
+pub fn serve_graceful(port: u16) needs { http.App, std.sys.Net, std.sys.Poll, std.sys.Clock, std.sys.Signals } fails { std.sys.IoError, http.RouteConflict }
+```
+
+It listens, watches `SIGINT` and `SIGTERM`, and drains within
+`ServeOptions.drain_ms` (5000 by default). Use plain `http.serve(port)` when
+you do not need signal handling.
+
+Needs the inner `http.App` plus Net, Poll, Clock, and Signals host access.
+The consuming package needs the matching capabilities.
