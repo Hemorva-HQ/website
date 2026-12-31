@@ -3,6 +3,19 @@ title: Changelog
 description: Hemorva release notes
 ---
 
+## 0.1.0
+
+First release meant for public use.
+
+- Core HTTP foundation: derived services, layers, `provide` composition, `DocsApp` (`/openapi.json`, `/docs`), typed errors, and query parameters.
+- Middleware wrappers: CORS (`hemorva.CorsApp`), request IDs (`hemorva.RequestIdApp`), and logging (`hemorva.LoggerApp`, sink chosen by the caller).
+- Validated startup config (`hemorva.server_config`) and graceful serving on SIGINT/SIGTERM (`hemorva.serve_graceful`).
+- Public consumption works from an empty project: `blood pkg add github:Hemorva-HQ/hemorva@v0.1.0`. The root package is flat, so no `--path` is needed.
+- Hello-world, REST API, authentication, and middleware examples, plus the `tools/hemorva-create` scaffold wrapper.
+- New repos: `skills` and `awesome-hemorva`.
+
+Tested pair: Hemorva `0.1.0` with Blood `0.0.28`.
+
 ## 0.0.4
 
 Foundation consolidation before `0.1.0`.
