@@ -4,15 +4,14 @@ description: CORS, request IDs, logging, config, and graceful serving
 ---
 
 Hemorva middleware are `http.App` wrappers. They forward `routes` to the
-inner app; execution order is the order in `provide`, outside in.
+inner app. Execution order is the order in `provide`, outside in.
 
 ## CORS
 
 `hemorva.CorsApp(config)` takes an `http.CorsConfig`. It handles
 preflight requests and stamps permitted responses. The default config
-is fail-closed: no origins, no cross-origin access. Pass explicit
-origins, or `["*"]` only for a public uncredentialed API. With
-credentials enabled, never use `"*"`.
+allows no origins. Pass explicit origins, or `["*"]` only for a public
+API without credentials. With credentials enabled, never use `"*"`.
 
 ```text title="main.blood"
 provide {
@@ -45,16 +44,16 @@ generates a fresh 32-character hex id from `std.sys.Random`. It needs
 ## Logging
 
 `hemorva.LoggerApp` emits one `std.Log` event per request with `method`
-and `status` fields. It needs `std.Log` in scope; providing the layer
+and `status` fields. It needs `std.Log` in scope. Providing the layer
 without a sink fails the check. `std.Log.Null` discards everything. For
 real output, provide a sink layer from the `log` package.
 
 ## Config
 
 `hemorva.server_config()` reads `PORT` (default `8080`, valid range
-1..=65535) and `DB_PATH` (default `data.db`) from the environment and
+1..=65535) and `DB_PATH` (default `data.db`) from the environment. It
 fails with `ConfigError` before anything is served. Invalid values
-stop startup instead of being silently replaced.
+stop startup.
 
 ## Graceful serving
 
@@ -90,6 +89,5 @@ the listener opens.
 ## Not in 0.1.0
 
 Timeouts, body limits as Hemorva promises, security headers beyond
-CORS, and rate limiting are not part of this release. The upstream
-`http` server config still applies. The full list lives on
-[Limitations](/docs/limitations).
+CORS, and rate limiting are not in this release. The upstream `http`
+server config still applies. See [Limitations](/docs/limitations).

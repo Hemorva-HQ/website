@@ -22,7 +22,7 @@ The server listens on `127.0.0.1:8080`. Open
 ## Declare the service
 
 Routes live on the service. Path, query, header, and body bindings are
-attributes, not registration calls.
+attributes. You do not register routes by hand.
 
 ```text title="main.blood"
 @derive(http.Api)
@@ -49,12 +49,13 @@ key. The handler receives `Option<str>`:
 - `?q=` gives `.Some("")` (filter by the empty string);
 - `?q=milk` gives `.Some("milk")`.
 
-That distinction is why the parameter is an `Option`, not a defaulted
-string. The test in `main_tests.blood` exercises all three cases.
+The parameter is an `Option` because the three cases differ: absent,
+present but empty, and present with a value. The test in
+`main_tests.blood` covers all three.
 
 ## Responses without a context object
 
-Handlers return values; there is no `ctx` to write to.
+Handlers return values. There is no `ctx` object to write to.
 
 - A plain return such as `Vec<Note>` is encoded by the derive layer.
 - `http.With<Note>` carries a status and headers with the body.

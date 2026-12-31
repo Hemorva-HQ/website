@@ -1,76 +1,192 @@
 ---
 import Layout from "@/layouts/Layout.astro";
+import { StartTabs } from "@/components/start-tabs";
+import { HomeNavbar } from "@/components/home-navbar";
+import { HomeEffects } from "@/components/home-effects";
 ---
 
-<Layout title="Hemorva — a minimalist HTTP framework for Blood" description="Endpoints as derived services, behavior in layers, composition with provide blocks.">
-  <main class="bl-home">
-    <nav class="bl-nav">
-      <a href="/docs">docs</a>
-      <span aria-hidden="true">|</span>
-      <a href="https://github.com/Hemorva-HQ/hemorva">github ↗</a>
-    </nav>
+<Layout title="Hemorva: a minimalist HTTP framework for Blood" description="Endpoints as derived services, behavior in layers, composition with provide blocks.">
+  <HomeNavbar pathname={Astro.url.pathname} client:load />
+  <HomeEffects client:load />
 
-    <p class="bl-brand"><img class="bl-brand-mark" src="/logo.svg" alt="Hemorva" width="72" height="82" /><span class="bl-mark">HEMORVA</span></p>
-    <h1 class="bl-lead">
-      a <mark>minimalist</mark> HTTP framework for building APIs with Blood.<br />
-      <mark>memory-safe</mark> by ownership, <mark>typed effects</mark> by layer.<br />
-      no framework magic. composition with <mark>provide</mark>.
-    </h1>
-    <p class="bl-warn"><span>foundation release.</span> crypto and TLS in Blood are unaudited. do not use them in production.</p>
+  <!-- HERO -->
+  <section class="hm-hero">
+    <div class="hm-hero-inner">
+      <p class="hm-reveal hm-kicker">HTTP framework · Blood 0.0.28 · v0.1.0</p>
+      <p class="hm-reveal hm-brand">
+        <img class="hm-brand-mark" src="/logo.svg" alt="Hemorva" width="88" height="100" />
+        <span class="hm-mark">HEMORVA</span>
+      </p>
+      <h1 class="hm-reveal hm-lead">
+        a <mark>minimalist</mark> HTTP framework<br />
+        for building APIs with Blood.<br />
+        <mark>memory-safe</mark> by ownership,<br />
+        <mark>typed effects</mark> by layer.<br />
+        no framework magic. composition<br />
+        with <mark>provide</mark>.
+      </h1>
+      <p class="hm-reveal hm-warn"><span>foundation release.</span> crypto and TLS in Blood are unaudited. do not use them in production.</p>
 
-    <div class="bl-tabs" role="tablist" aria-label="Start with an agent or a terminal">
-      <button type="button" class="bl-tab bl-active">terminal</button>
-      <button type="button" class="bl-tab">agent</button>
+      <div class="hm-reveal hm-cta">
+        <a class="hm-btn hm-btn-red" href="/docs">read the docs ↗</a>
+        <a class="hm-btn hm-btn-white" href="https://github.com/Hemorva-HQ/hemorva">★ Star on GitHub</a>
+      </div>
+
+      <div class="hm-reveal hm-start">
+        <StartTabs client:load />
+      </div>
     </div>
-    <pre class="bl-cmd"><code>git clone https://github.com/Hemorva-HQ/hemorva.git
-cd hemorva
-blood test
-blood run
-# open http://127.0.0.1:8080/docs</code></pre>
+  </section>
 
-    <p class="bl-links">
-      <a href="https://github.com/Hemorva-HQ/hemorva">★ Star on GitHub</a>
-      <a href="/docs">read the docs ↗</a>
-    </p>
+  <!-- MARQUEE -->
+  <div class="hm-marquee" aria-hidden="true">
+    <div class="hm-marquee-track">
+      <span>@derive(http.Api)</span><span>layer</span><span>provide</span><span>http.serve</span><span>/openapi.json</span><span>/docs</span><span>sqlite</span><span>jwt</span>
+      <span>@derive(http.Api)</span><span>layer</span><span>provide</span><span>http.serve</span><span>/openapi.json</span><span>/docs</span><span>sqlite</span><span>jwt</span>
+    </div>
+  </div>
 
-    <section class="bl-fast">
-      <h2>ON EVERY REQUEST</h2>
-      <p>Every handler call goes through the same path: router match, derived binding, layer logic, typed error mapping. No hidden dispatcher in between.</p>
-      <ul>
-        <li><strong>route</strong> <span>method + typed path params, conflict fails at startup</span></li>
-        <li><strong>bind</strong> <span>query, headers, and JSON body decoded by derive</span></li>
-        <li><strong>run</strong> <span>your layer, with needs declared up front</span></li>
-        <li><strong>reply</strong> <span>value out, or fails mapped by http.Status</span></li>
+  <!-- EVERY REQUEST -->
+  <section class="hm-section">
+    <div class="hm-wrap">
+      <p class="hm-kicker hm-block">ON EVERY REQUEST</p>
+      <h2 class="hm-h2 hm-block">router match → bind → run → reply</h2>
+      <p class="hm-block hm-copy">Every handler call goes through the same path. No hidden dispatcher in between.</p>
+      <ul class="hm-rows">
+        <li class="hm-row"><strong>route</strong><span>method + typed path params, conflict fails at startup</span></li>
+        <li class="hm-row"><strong>bind</strong><span>query, headers, and JSON body decoded by derive</span></li>
+        <li class="hm-row"><strong>run</strong><span>your layer, with needs declared up front</span></li>
+        <li class="hm-row"><strong>reply</strong><span>value out, or fails mapped by http.Status</span></li>
       </ul>
-    </section>
-  </main>
+    </div>
+  </section>
+
+  <!-- SHAPE -->
+  <section class="hm-section hm-section-cream">
+    <div class="hm-wrap">
+      <p class="hm-kicker hm-block">THE SHAPE</p>
+      <h2 class="hm-h2 hm-block">service, layer, provide. nothing else to learn.</h2>
+      <div class="hm-grid">
+        <article class="hm-card hm-block">
+          <p class="hm-card-tag">DECLARE</p>
+          <h3>derived service</h3>
+          <p>Endpoints are a <code>@derive(http.Api)</code> service. Routes, query params, and bodies bind from types.</p>
+        </article>
+        <article class="hm-card hm-block">
+          <p class="hm-card-tag">BEHAVE</p>
+          <h3>layer</h3>
+          <p>Behavior lives in a layer you write and test without sockets. Errors map through <code>http.Status</code>.</p>
+        </article>
+        <article class="hm-card hm-block">
+          <p class="hm-card-tag">COMPOSE</p>
+          <h3>provide block</h3>
+          <p>Wire the app in <code>provide</code> and serve with <code>http.serve</code>. Docs land at <code>/docs</code> and <code>/openapi.json</code>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- START -->
+  <section class="hm-section">
+    <div class="hm-wrap">
+      <p class="hm-kicker hm-block">START</p>
+      <h2 class="hm-h2 hm-block">from empty project to running server</h2>
+      <ol class="hm-steps">
+        <li class="hm-block"><span class="hm-step-num">1</span><p><code>blood new</code> your project</p></li>
+        <li class="hm-block"><span class="hm-step-num">2</span><p><code>blood pkg add github:Hemorva-HQ/hemorva@v0.1.0</code></p></li>
+        <li class="hm-block"><span class="hm-step-num">3</span><p>write service, layer, and <code>provide</code>, then run <code>blood run</code></p></li>
+      </ol>
+      <div class="hm-stamps">
+        <span class="hm-stamp hm-stamp-red">v0.1.0</span>
+        <span class="hm-stamp hm-stamp-ink">Blood 0.0.28</span>
+        <span class="hm-stamp hm-stamp-cream">no registry. the tag pins the version</span>
+      </div>
+      <p class="hm-block hm-foot-links">
+        <a class="hm-btn hm-btn-red" href="/docs">read the docs ↗</a>
+        <a class="hm-btn hm-btn-white" href="https://github.com/Hemorva-HQ/hemorva">★ Star on GitHub</a>
+      </p>
+    </div>
+  </section>
+
+  <footer class="hm-footer">
+    <span>HEMORVA</span>
+    <span>foundation release. crypto and TLS are unaudited, not for production</span>
+    <a href="https://github.com/Hemorva-HQ/hemorva">github ↗</a>
+  </footer>
 </Layout>
 
 <style>
-  .bl-home { max-width: 860px; margin: 0 auto; padding: 40px 24px 80px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-  .bl-nav { text-align: right; font-size: 14px; }
-  .bl-nav a { color: #9a938e; text-decoration: none; margin: 0 8px; }
-  .bl-nav a:hover { color: #ff3b4e; }
-  .bl-brand { display: flex; align-items: center; gap: 20px; margin: 72px 0 28px; }
-  .bl-brand-mark { width: 72px; height: 82px; flex: none; }
-  .bl-mark { font-size: 72px; letter-spacing: .04em; color: #ff3b4e; margin: 0; font-weight: 800; line-height: 1; }
-  @media (max-width: 640px) { .bl-brand-mark { width: 52px; height: 59px; } .bl-mark { font-size: 52px; } }
-  .bl-lead { font-size: 22px; font-weight: 400; line-height: 1.65; }
-  .bl-lead mark { background: #c1121f; color: #fff; padding: 1px 6px; }
-  .bl-warn { color: #9a938e; font-size: 15px; margin-top: 18px; }
-  .bl-warn span { color: #ff3b4e; }
-  .bl-tabs { display: flex; gap: 20px; margin-top: 44px; border-bottom: 1px solid #2a2a2a; }
-  .bl-tab { background: none; border: 0; color: #9a938e; padding: 8px 4px; font: inherit; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; cursor: default; }
-  .bl-tab.bl-active { color: #f5f0ea; border-bottom: 2px solid #ff3b4e; }
-  .bl-cmd { background: #171717; padding: 18px 20px; overflow: auto; font-size: 15px; line-height: 1.6; }
-  .bl-links { margin-top: 24px; font-size: 15px; }
-  .bl-links a { color: #f5f0ea; background: #1c1c1c; padding: 10px 14px; text-decoration: none; margin-right: 12px; display: inline-block; }
-  .bl-links a:last-child { background: none; color: #ff3b4e; padding: 10px 0; }
-  .bl-fast { margin-top: 84px; border-top: 1px solid #2a2a2a; padding-top: 28px; }
-  .bl-fast h2 { font-size: 14px; letter-spacing: .18em; color: #f5f0ea; }
-  .bl-fast p { color: #c9c2bb; line-height: 1.6; }
-  .bl-fast ul { list-style: none; padding: 0; }
-  .bl-fast li { display: flex; gap: 16px; padding: 10px 0; border-bottom: 1px solid #1e1e1e; }
-  .bl-fast strong { color: #ff3b4e; min-width: 72px; }
-  .bl-fast li span { color: #9a938e; }
+  /* ---------- home ---------- */
+
+  .hm-hero { padding: 72px 24px 64px; }
+  .hm-hero-inner { max-width: 1120px; margin: 0 auto; }
+  .hm-kicker { font-family: var(--font-mono); font-size: 13px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--color-nb-red); margin: 0 0 18px; }
+  .hm-brand { display: flex; align-items: center; gap: clamp(12px, 2.5vw, 20px); margin: 0 0 28px; min-width: 0; }
+  .hm-brand-mark { width: clamp(52px, 10vw, 88px); height: auto; flex: none; }
+  .hm-mark { font-family: var(--font-heading); font-size: clamp(34px, 8vw, 104px); letter-spacing: .02em; color: var(--color-nb-red); margin: 0; font-weight: 700; line-height: .95; white-space: nowrap; }
+  .hm-lead { font-family: var(--font-heading); font-size: clamp(26px, 4.6vw, 52px); font-weight: 600; line-height: 1.3; margin: 0 0 22px; color: var(--color-fd-foreground); }
+  .hm-lead mark { background: var(--color-nb-red); color: #fff; padding: 1px 8px; border: 2px solid var(--color-nb-ink); box-shadow: 3px 3px 0 0 var(--color-nb-ink); }
+  .hm-warn { font-family: var(--font-mono); color: var(--color-fd-muted-foreground); font-size: 15px; margin: 0 0 32px; }
+  .hm-warn span { color: var(--color-nb-red); font-weight: 700; }
+  .hm-cta { display: flex; gap: 14px; flex-wrap: wrap; margin: 0 0 40px; }
+  .hm-btn { display: inline-block; padding: 12px 18px; font-family: var(--font-mono); font-size: 15px; font-weight: 700; text-decoration: none; border: 2px solid var(--color-nb-ink); box-shadow: 4px 4px 0 0 var(--color-nb-ink); transition: transform 100ms ease, box-shadow 100ms ease; }
+  .hm-btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 0 var(--color-nb-ink); }
+  .hm-btn-red { background: var(--color-nb-red); color: #fff; }
+  .hm-btn-white { background: var(--color-nb-white); color: var(--color-nb-ink); }
+  .hm-start { max-width: 860px; }
+
+  .hm-marquee { overflow: hidden; border-top: 2px solid var(--color-nb-ink); border-bottom: 2px solid var(--color-nb-ink); background: var(--color-nb-red); padding: 10px 0; }
+  .hm-marquee-track { display: flex; gap: 2.5rem; width: max-content; white-space: nowrap; font-family: var(--font-mono); font-weight: 700; color: #fff; font-size: 14px; letter-spacing: .06em; }
+  .hm-marquee-track span::before { content: "■ "; }
+
+  .hm-section { padding: 72px 24px; }
+  .hm-section-cream { background: var(--color-nb-cream); border-top: 2px solid var(--color-nb-ink); border-bottom: 2px solid var(--color-nb-ink); }
+  .hm-wrap { max-width: 1120px; margin: 0 auto; }
+  .hm-h2 { font-family: var(--font-heading); font-size: clamp(28px, 4vw, 44px); font-weight: 600; line-height: 1.15; margin: 0 0 16px; color: var(--color-fd-foreground); }
+  .hm-copy { font-family: var(--font-mono); font-size: 16px; line-height: 1.6; color: var(--color-fd-muted-foreground); margin: 0 0 28px; max-width: 640px; }
+  .hm-rows { list-style: none; padding: 0; margin: 0; border: 2px solid var(--color-nb-ink); background: var(--color-fd-card); box-shadow: 6px 6px 0 0 var(--color-nb-ink); }
+  .hm-row { display: flex; gap: 20px; padding: 16px 20px; border-bottom: 2px solid var(--color-nb-ink); font-family: var(--font-mono); font-size: 15px; }
+  .hm-row:last-child { border-bottom: 0; }
+  .hm-row strong { color: var(--color-nb-red); min-width: 72px; font-weight: 700; }
+  .hm-row span { color: var(--color-fd-foreground); }
+  .hm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 900px) { .hm-grid { grid-template-columns: 1fr; } }
+  .hm-card { border: 2px solid var(--color-nb-ink); background: var(--color-fd-card); box-shadow: 4px 4px 0 0 var(--color-nb-ink); padding: 22px; }
+  .hm-card-tag { font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: .18em; color: var(--color-nb-red); margin: 0 0 10px; }
+  .hm-card h3 { font-family: var(--font-heading); font-size: 22px; margin: 0 0 10px; color: var(--color-fd-foreground); }
+  .hm-card p { font-family: var(--font-mono); font-size: 14px; line-height: 1.65; color: var(--color-fd-muted-foreground); margin: 0; }
+  .hm-card code { border: 1.5px solid var(--color-nb-ink); background: var(--color-nb-cream); padding-inline: .3em; color: var(--color-fd-foreground); }
+  .hm-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; max-width: 760px; }
+  .hm-steps li { display: flex; align-items: center; gap: 16px; border: 2px solid var(--color-nb-ink); background: var(--color-fd-card); box-shadow: 4px 4px 0 0 var(--color-nb-ink); padding: 14px 18px; font-family: var(--font-mono); font-size: 15px; }
+  .hm-step-num { flex: none; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; background: var(--color-nb-red); color: #fff; border: 2px solid var(--color-nb-ink); font-weight: 700; font-size: 18px; }
+  .hm-steps p { margin: 0; color: var(--color-fd-foreground); }
+  .hm-steps code { border: 1.5px solid var(--color-nb-ink); background: var(--color-nb-cream); padding-inline: .3em; }
+  .hm-stamps { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+  .hm-stamp { font-family: var(--font-mono); font-size: 13px; font-weight: 700; padding: 6px 12px; border: 2px solid var(--color-nb-ink); }
+  .hm-stamp-red { background: var(--color-nb-red); color: #fff; transform: rotate(-2deg); box-shadow: 3px 3px 0 0 var(--color-nb-ink); }
+  .hm-stamp-ink { background: var(--color-nb-ink); color: var(--color-nb-paper); transform: rotate(1.5deg); box-shadow: 3px 3px 0 0 var(--color-nb-red); }
+  .hm-stamp-cream { background: var(--color-nb-cream); color: var(--color-nb-ink); transform: rotate(-1deg); box-shadow: 3px 3px 0 0 var(--color-nb-ink); }
+  .hm-foot-links { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 32px; }
+  .hm-footer { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; justify-content: space-between; border-top: 2px solid var(--color-nb-ink); padding: 18px 24px; font-family: var(--font-mono); font-size: 13px; color: var(--color-fd-muted-foreground); }
+  .hm-footer span:first-child { font-family: var(--font-heading); font-weight: 700; letter-spacing: .04em; color: var(--color-nb-red); }
+  .hm-footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-fd-foreground); text-decoration: none; font-weight: 700; }
+  .hm-footer a:hover { color: var(--color-nb-red); }
+
+  /* Mobile register: tighter sections, stacked rows, 44px tap targets.
+     Breakpoints sit where the desktop layout actually breaks. */
+  @media (max-width: 640px) {
+    .hm-hero { padding: 44px 20px 40px; }
+    .hm-section { padding: 44px 20px; }
+
+    .hm-row { flex-direction: column; gap: 4px; padding: 14px 16px; }
+    .hm-steps li { padding: 12px 14px; }
+    .hm-btn { min-height: 44px; display: inline-flex; align-items: center; }
+    .hm-cta, .hm-foot-links { gap: 10px; }
+  }
+
+  /* Mid band (tablet / small laptop): two-card grid before the 3-up. */
+  @media (min-width: 641px) and (max-width: 900px) {
+    .hm-grid { grid-template-columns: repeat(2, 1fr); }
+    .hm-grid .hm-card:last-child { grid-column: span 2; }
+  }
 </style>

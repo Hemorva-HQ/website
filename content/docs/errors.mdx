@@ -3,9 +3,9 @@ title: Errors and responses
 description: Typed errors, status mapping, and With responses
 ---
 
-Hemorva handlers do not write responses by hand. They return a value, or
-fail with a typed error declared in `fails`. The derive layer turns both
-into an HTTP response.
+Hemorva handlers return a value, or fail with a typed error declared in
+`fails`. The derive layer turns both into an HTTP response. You do not
+write responses by hand.
 
 ## Declare errors on the service
 
@@ -48,8 +48,8 @@ impl http.Status for ApiErr {
 }
 ```
 
-The mapping is scoped to the failing handler. Internal details in your
-error payloads are not leaked into the response by the derive layer.
+The mapping applies to the failing handler. Internal details in your
+error payloads stay out of the response.
 
 Upstream errors keep their usual answers without any mapping: a body
 that is not valid JSON for the target type answers `422`, a missing
@@ -72,11 +72,10 @@ http.With.created(made.clone()).with_header("X-Note-Id", "${made.id}")
 
 `http.With.created(x)` sets status `201`. `.with_header(name, value)`
 adds a header. The body is the value inside the wrapper. A plain return
-value still works; the route attribute's `status:` sets its status.
+value still works. The route attribute's `status:` sets its status.
 
 ## Escape hatch
 
-When a handler truly needs the raw request or response, declare an
+When a handler needs the raw request or response, declare an
 `@http.request(req)` parameter or implement an `http.App` layer. Most
-handlers should not need either: values in, values or typed failures
-out.
+handlers use neither. Values in, values or typed failures out.

@@ -4,13 +4,12 @@ description: Loopback clients, TestServer, and raw calls without sockets
 ---
 
 Tests live in a sibling `main_tests.blood` next to `main.blood`. Blood
-runs them with `blood test`; no server socket is needed for any of the
-three patterns below.
+runs them with `blood test`. None of the patterns below need a socket.
 
 ## Loopback typed client
 
 `http.Call.Loopback` hands requests from the derived typed client
-straight to the app under test. This is the form the examples use:
+straight to the app under test. The examples use this form:
 
 ```text title="main_tests.blood"
 test "note round trip via Loopback" {
@@ -57,8 +56,8 @@ assert res.header("Access-Control-Allow-Origin") == .Some("https://example.com")
 ```
 
 Headers are passed as lines (`"Name: value\\r\\nName2: value2"`); the
-body is the fourth argument. This is what the middleware tests use to
-check CORS preflight without opening a socket.
+body is the fourth argument. The middleware tests use this to check
+CORS preflight without opening a socket.
 
 ## Running
 
@@ -68,5 +67,5 @@ blood check
 blood lint
 ```
 
-Build before you commit: `blood build` inside a member package
+Build before you commit: run `blood build` inside a member package
 directory. The workspace root has no build entry.

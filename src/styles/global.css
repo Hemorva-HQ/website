@@ -2,15 +2,602 @@
 @import 'fumadocs-ui/css/neutral.css';
 @import 'fumadocs-ui/css/preset.css';
 
+/* Hemorva neobrutalism theme on top of Fumadocs.
+   Palette: cream paper, ink black, Hemorva red #FF3B4E (from the logo).
+   Square corners, 2px ink borders, hard offset shadows, no blur. */
+
 @theme {
-  --color-fd-primary: #c1121f;
+  --color-fd-primary: #ff3b4e;
+  --color-fd-primary-foreground: #ffffff;
+  --color-fd-background: #fff6e5;
+  --color-fd-foreground: #111111;
+  --color-fd-muted: #ffe8c2;
+  --color-fd-muted-foreground: #5c554b;
+  --color-fd-popover: #ffffff;
+  --color-fd-popover-foreground: #111111;
+  --color-fd-card: #ffffff;
+  --color-fd-card-foreground: #111111;
+  --color-fd-border: #111111;
+  --color-fd-secondary: #ffe8c2;
+  --color-fd-secondary-foreground: #111111;
+  --color-fd-accent: #ff3b4e;
+  --color-fd-accent-foreground: #ffffff;
+  --color-fd-ring: #111111;
+  --color-fd-overlay: rgb(17 17 17 / 55%);
+
+  --color-nb-paper: #fff6e5;
+  --color-nb-cream: #ffe8c2;
+  --color-nb-ink: #111111;
+  --color-nb-red: #ff3b4e;
+  --color-nb-white: #ffffff;
+
+  --radius: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-full: 0px;
+
+  --shadow-nb: 4px 4px 0 0 #111111;
+  --shadow-nb-sm: 2px 2px 0 0 #111111;
+  --shadow-nb-lg: 6px 6px 0 0 #111111;
+  --shadow-nb-red: 4px 4px 0 0 #ff3b4e;
+
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-heading: "Space Grotesk", "Geist", ui-sans-serif, sans-serif;
 }
 
 .dark {
-  --color-fd-primary: #ff5a5a;
+  --color-fd-primary: #ff3b4e;
+  --color-fd-primary-foreground: #111111;
+  --color-fd-background: #16110d;
+  --color-fd-foreground: #fff6e5;
+  --color-fd-muted: #241d16;
+  --color-fd-muted-foreground: #c9bda8;
+  --color-fd-popover: #1f1a14;
+  --color-fd-popover-foreground: #fff6e5;
+  --color-fd-card: #1f1a14;
+  --color-fd-card-foreground: #fff6e5;
+  --color-fd-border: #fff6e5;
+  --color-fd-secondary: #241d16;
+  --color-fd-secondary-foreground: #fff6e5;
+  --color-fd-accent: #ff3b4e;
+  --color-fd-accent-foreground: #111111;
+  --color-fd-ring: #fff6e5;
+  --color-fd-overlay: rgb(0 0 0 / 70%);
+
+  /* Neobrutalism tokens follow the dark surfaces, so hard borders,
+     shadows, cream bands, and chips stay legible instead of cream
+     text on a cream band or ink borders on a dark ground. */
+  --color-nb-paper: #16110d;
+  --color-nb-cream: #241d16;
+  --color-nb-ink: #fff6e5;
+  --color-nb-white: #1f1a14;
+
+  --shadow-nb: 4px 4px 0 0 #fff6e5;
+  --shadow-nb-sm: 2px 2px 0 0 #fff6e5;
+  --shadow-nb-lg: 6px 6px 0 0 #fff6e5;
+  --shadow-nb-red: 4px 4px 0 0 #ff3b4e;
 }
 
-body {
-  background: #090909;
-  color: #f5f0ea;
+@layer base {
+  * {
+    border-radius: 0 !important;
+  }
+
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-nb-red) var(--color-nb-cream);
+  }
+
+  body {
+    background-color: var(--color-fd-background);
+    color: var(--color-fd-foreground);
+  }
+
+  ::selection {
+    background-color: var(--color-nb-red);
+    color: #ffffff;
+  }
+
+  /* Page scrollbar: square red thumb on cream track, ink edges.
+     Neobrutalism, no rounded native chrome. */
+  ::-webkit-scrollbar {
+    width: 14px;
+    height: 14px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-nb-cream);
+    border-left: 2px solid var(--color-nb-ink);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-nb-red);
+    border: 2px solid var(--color-nb-ink);
+    border-radius: 0;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-nb-ink);
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: var(--color-nb-cream);
+  }
+
+  /* Hide native page scrollbar only when the custom one is mounted. */
+  html.js-scroll {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html.js-scroll::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scrollbar-width: thin !important;
+      scrollbar-color: var(--color-nb-red) var(--color-nb-cream) !important;
+    }
+  }
+}
+
+@utility nb-card {
+  background-color: var(--color-fd-card);
+  color: var(--color-fd-card-foreground);
+  border: 2px solid var(--color-fd-border);
+  border-radius: 0;
+  box-shadow: var(--shadow-nb);
+}
+
+@utility nb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 2px solid var(--color-nb-ink);
+  border-radius: 0;
+  background-color: var(--color-nb-red);
+  color: #ffffff;
+  box-shadow: var(--shadow-nb-sm);
+  font-weight: 700;
+  transition: transform 100ms ease, box-shadow 100ms ease;
+}
+
+@utility nb-press {
+  &:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0 0 var(--color-nb-ink);
+  }
+}
+
+@layer components {
+  /* Shared navbar (landing page + docs topbar) */
+  .nb-navbar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 3.5rem;
+    padding-inline: 1rem;
+    /* Leave room for the fixed custom scrollbar rail on desktop. */
+    padding-inline-end: 1.75rem;
+    border-bottom: 2px solid var(--color-nb-ink);
+    background-color: var(--color-nb-paper);
+    color: var(--color-nb-ink);
+    font-family: var(--font-sans);
+  }
+
+  .dark .nb-navbar {
+    border-bottom-color: var(--color-fd-border);
+    background-color: var(--color-fd-background);
+    color: var(--color-fd-foreground);
+  }
+
+  .nb-navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    gap: 0.5rem;
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .nb-navbar-brand img {
+    display: block;
+  }
+
+  .nb-navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-inline-start: auto;
+  }
+
+  .nb-navbar-link {
+    padding: 0.35rem 0.65rem;
+    border: 2px solid transparent;
+    border-radius: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .nb-navbar-link:hover {
+    border-color: var(--color-nb-ink);
+    background-color: var(--color-nb-cream);
+    box-shadow: 2px 2px 0 0 var(--color-nb-ink);
+  }
+
+  .dark .nb-navbar-link:hover {
+    border-color: var(--color-fd-border);
+    background-color: var(--color-fd-muted);
+    box-shadow: 2px 2px 0 0 var(--color-fd-border);
+  }
+
+  .dark .hm-rows,
+  .dark .hm-row,
+  .dark .hm-card,
+  .dark .hm-steps li,
+  .dark .hm-btn,
+  .dark .hm-stamp,
+  .dark .hm-marquee,
+  .dark .hm-section-cream,
+  .dark .hm-footer,
+  .dark .hm-lead mark,
+  .dark .hm-step-num,
+  .dark .hm-card code,
+  .dark .hm-steps code {
+    border-color: var(--color-fd-border);
+    box-shadow: 4px 4px 0 0 var(--color-fd-border);
+  }
+
+  .dark .hm-card code,
+  .dark .hm-steps code {
+    background-color: var(--color-fd-muted);
+    color: var(--color-fd-foreground);
+  }
+
+  .nb-navbar-link-active {
+    border-color: var(--color-nb-ink);
+    background-color: var(--color-nb-red);
+    color: #ffffff;
+    box-shadow: 2px 2px 0 0 var(--color-nb-ink);
+  }
+
+  .nb-navbar-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-inline-start: 0.5rem;
+  }
+
+  /* Theme switch in the navbar: square segmented control, red active. */
+  .nb-theme-switch {
+    border: 2px solid var(--color-nb-ink) !important;
+    border-radius: 0 !important;
+    background: var(--color-nb-cream);
+    box-shadow: 2px 2px 0 0 var(--color-nb-ink);
+    padding: 2px !important;
+    min-height: 44px;
+  }
+
+  .nb-theme-switch > * {
+    border-radius: 0 !important;
+    width: 2rem;
+    height: 2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .dark .nb-theme-switch {
+    border-color: var(--color-fd-border) !important;
+    background: var(--color-fd-muted);
+    box-shadow: 2px 2px 0 0 var(--color-fd-border);
+  }
+
+  /* Docs shell: header, sidebar, page furniture */
+  #nd-subnav,
+  #nd-sidebar {
+    border-color: var(--color-fd-border);
+  }
+
+  /* Full-width docs: no centered gutter. Fumadocs centers a clamped
+     layout with two slack columns (minmax(min-content, 1fr)) around
+     sidebar/main/toc. Keep the 5-token column shape that matches
+     grid-template-areas and zero those two slack tracks instead. */
+  #nd-docs-layout {
+    grid-template-columns: 0px var(--fd-sidebar-col) minmax(0, 1fr) var(--fd-toc-width) 0px !important;
+  }
+
+  #nd-docs-layout #nd-page {
+    max-width: none !important;
+    width: 100%;
+  }
+
+  /* Prose wraps the full article width instead of a narrow column. */
+  #nd-page .prose {
+    max-width: none !important;
+  }
+
+  /* Mobile header inside the Fumadocs grid (#nd-subnav): keep the
+     neobrutalism square border. The flex strip between the logo area
+     and the search/sidebar icons carries the "On this page" label on
+     small screens so it is not dead space (see DocsMobileLabel). */
+  #nd-subnav {
+    border-bottom-width: 2px;
+    backdrop-filter: none;
+    background-color: var(--color-fd-background);
+  }
+
+  .docs-mobile-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-fd-muted-foreground);
+    white-space: nowrap;
+  }
+  @media (min-width: 768px) {
+    .docs-mobile-label {
+      display: none;
+    }
+  }
+
+  .docs-mobile-header {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    padding-inline: 1rem;
+    min-height: 2.75rem;
+    width: 100%;
+    grid-area: header;
+    grid-column: 1 / -1;
+  }
+  @media (max-width: 767px) {
+    .docs-mobile-header {
+      display: flex;
+    }
+  }
+
+  #nd-sidebar {
+    border-inline-end-width: 2px;
+    background-color: var(--color-fd-card);
+    box-shadow: 4px 0 0 0 var(--color-fd-border);
+  }
+
+  /* Page-tree links: square, ink-on-paper, red active block */
+  .fd-page-tree-item-name {
+    border-radius: 0;
+  }
+
+  /* MDX cards. Heading anchors also carry data-card="", so they are excluded. */
+  [data-card="true"] {
+    border: 2px solid var(--color-fd-border);
+    border-radius: 0;
+    background-color: var(--color-fd-card);
+    color: var(--color-fd-card-foreground);
+    box-shadow: var(--shadow-nb);
+    transition: transform 100ms ease, box-shadow 100ms ease;
+  }
+
+  [data-card="true"]:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 0 var(--color-fd-border);
+  }
+
+  /* Code blocks */
+  figure.shiki {
+    border: 2px solid var(--color-fd-border);
+    border-radius: 0;
+    box-shadow: var(--shadow-nb);
+    overflow: hidden;
+  }
+
+  figure.shiki > figcaption,
+  figure.shiki > div:first-child {
+    border-bottom: 2px solid var(--color-fd-border);
+  }
+
+  /* Headings use Space Grotesk, like neobrutalism.com */
+  .prose h1,
+  .prose h2,
+  .prose h3,
+  .prose h4 {
+    font-family: var(--font-heading);
+  }
+
+  .bl-lead,
+  .bl-mark {
+    font-family: var(--font-heading);
+  }
+
+  /* Prose links and inline code */
+  .prose a {
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  .prose code:not(pre code) {
+    border: 1.5px solid var(--color-fd-border);
+    border-radius: 0;
+    background-color: var(--color-fd-muted);
+    padding-inline: 0.3em;
+  }
+
+  /* Tables */
+  .prose table {
+    border: 2px solid var(--color-fd-border);
+    border-collapse: collapse;
+  }
+
+  .prose th,
+  .prose td {
+    border: 1.5px solid var(--color-fd-border);
+  }
+
+  /* Callouts */
+  [data-callout] {
+    border: 2px solid var(--color-fd-border);
+    border-radius: 0;
+    box-shadow: var(--shadow-nb-sm);
+  }
+
+  /* Search dialog / popovers */
+  [data-fd-search-dialog],
+  [data-radix-popper-content-wrapper],
+  [data-base-ui-popover] {
+    border: 2px solid var(--color-fd-border);
+    border-radius: 0;
+    box-shadow: var(--shadow-nb-lg);
+  }
+
+  /* Scrollbar: square thumb */
+  .fd-scroll-container::-webkit-scrollbar-thumb {
+    border-radius: 0;
+    background: var(--color-fd-accent);
+  }
+
+  /* Custom page scrollbar (ADBKit pattern): the native bar is hidden
+     only once JS adds .js-scroll, so no-JS / reduced-motion / touch
+     pages keep the safe native bar. One rail, never two. */
+  .custom-scrollbar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 50;
+    width: 14px;
+    height: 100dvh;
+    border-left: 2px solid var(--color-nb-ink);
+    background: var(--color-nb-cream);
+    opacity: 1;
+    transition: opacity 0.35s ease;
+  }
+
+  .custom-scrollbar-thumb {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    min-height: 24px;
+    border: 2px solid var(--color-nb-ink);
+    border-radius: 0;
+    background: var(--color-nb-red);
+    cursor: grab;
+    touch-action: none;
+    will-change: transform, height, opacity;
+  }
+
+  .custom-scrollbar:hover .custom-scrollbar-thumb {
+    background: var(--color-nb-ink);
+  }
+
+  .custom-scrollbar.is-dragging .custom-scrollbar-thumb {
+    background: var(--color-nb-ink);
+    cursor: grabbing;
+  }
+
+  .custom-scrollbar.is-idle {
+    opacity: 0.35;
+  }
+
+  .custom-scrollbar.is-idle .custom-scrollbar-thumb {
+    opacity: 0.6;
+  }
+
+  .custom-scrollbar.is-scrolling,
+  .custom-scrollbar:hover,
+  .custom-scrollbar.is-dragging {
+    opacity: 1;
+  }
+
+  .custom-scrollbar.is-scrolling .custom-scrollbar-thumb,
+  .custom-scrollbar:hover .custom-scrollbar-thumb,
+  .custom-scrollbar.is-dragging .custom-scrollbar-thumb {
+    opacity: 1;
+  }
+
+  @media (pointer: coarse), (max-width: 1024px) {
+    .custom-scrollbar {
+      display: none !important;
+    }
+  }
+
+  /* Code blocks scroll inside their frame; the page never does. */
+  figure.shiki pre {
+    overflow-x: auto;
+    max-width: 100%;
+  }
+
+  .prose table {
+    display: block;
+    overflow-x: auto;
+    max-width: 100%;
+  }
+
+  /* Tap targets: navbar links and tab buttons meet 44px on touch. */
+  .nb-navbar-link {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  @media (max-width: 640px) {
+    .nb-navbar {
+      padding-inline: 0.75rem;
+      gap: 0.5rem;
+    }
+
+    .nb-navbar-brand {
+      font-size: 1rem;
+    }
+
+    .nb-navbar-links {
+      gap: 0.125rem;
+    }
+
+    .nb-navbar-link {
+      padding: 0.5rem 0.6rem;
+      font-size: 0.8125rem;
+    }
+
+    /* Docs article breathing room drops to a mobile register. */
+    #nd-page {
+      padding-inline: 1rem !important;
+    }
+  }
+
+  /* Heading copy buttons: keep a thumb-sized hit area. */
+  .prose :is(h2, h3) > button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  @media (max-width: 767px) {
+    #nd-sidebar a,
+    #nd-sidebar button,
+    [id="nd-sidebar-mobile"] a,
+    [id="nd-sidebar-mobile"] button,
+    a:has(.fd-page-tree-item-name),
+    button:has(.fd-page-tree-item-name),
+    .docs-mobile-header button {
+      min-height: 44px;
+    }
+
+    .docs-mobile-header button,
+    button[aria-controls="nd-sidebar-mobile"] {
+      min-width: 44px;
+    }
+  }
 }

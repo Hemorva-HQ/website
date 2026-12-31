@@ -1,24 +1,44 @@
 ---
 title: Scaffold a project
-description: Create a Hemorva app with tools/hemorva-create
+description: Create a Hemorva app with blood new, blood pkg add, and the optional tools/hemorva-create wrapper
 ---
 
-The framework repo ships a small wrapper, `tools/hemorva-create`. It runs
-`blood new`, copies a tested example into the new folder, writes the
-manifest and grants, locks dependencies, and prints the next steps. It
-does not hide anything: the result is a normal Blood project you own.
+The manual path needs nothing beyond Blood: create a project, add
+Hemorva as a package, then write your service, layer, and `provide`
+block. The wrapper below runs the same steps. The result is a normal
+Blood project you own.
 
-## Create
+## Manual path
 
 ```sh title="Terminal"
-hemorva/tools/hemorva-create my-api --template hello-world --verify
+blood new my-api --name my_api
+cd my-api
+blood pkg add github:Hemorva-HQ/hemorva@v0.1.0
+```
+
+Then apply the manifest and grants shown under
+[Quick start](/docs), write your code in `main.blood`, and run
+`blood test` or `blood run`.
+
+## Optional wrapper: tools/hemorva-create
+
+The framework repo ships a small wrapper, `tools/hemorva-create`. It
+runs `blood new`, copies a tested example into the new folder, writes
+the manifest and grants, locks dependencies, and prints the next
+steps.
+
+There is no installed `hemorva` command yet, so the wrapper is only
+available from a framework checkout. If you already cloned the repo
+to work on Hemorva or run its examples, run it from the repo root:
+
+```sh title="Terminal"
+./tools/hemorva-create my-api --template hello-world --verify
 cd my-api
 blood run
 ```
 
-On a cloned repo, run it from the repo root. `--verify` runs
-`blood check` and `blood test` in the new project before reporting
-success.
+`--verify` runs `blood check` and `blood test` in the new project
+before reporting success.
 
 ## Templates
 
@@ -29,8 +49,8 @@ success.
 | `--template auth` or `--auth` | `examples/authentication` | Register/login/`/auth/me`, Argon2id and JWT. |
 
 `--name PKG` sets the package name. Without it, the folder name is
-sanitized (`my-api` becomes `my_notes` style identifiers with dashes
-turned into underscores).
+sanitized by turning dashes into underscores (`my-api` becomes
+`my_api`).
 
 ## What it writes
 
@@ -45,19 +65,4 @@ my-api/
 ```
 
 The generated `package.blood` already contains the grants the template
-needs, which is why `blood pkg lock` succeeds without manual edits.
-
-## Manual path
-
-You do not need the wrapper. The supported manual path is the same
-underneath:
-
-```sh title="Terminal"
-blood new my-api --name my_api
-cd my-api
-blood pkg add github:Hemorva-HQ/hemorva@v0.1.0
-```
-
-Then apply the manifest and grants shown under
-[Quick start](/docs). The wrapper only saves the typing and the lock
-step; it changes nothing about the resulting project structure.
+needs. `blood pkg lock` succeeds without manual edits.

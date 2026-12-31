@@ -9,8 +9,7 @@ service, put the behavior in a layer, and compose everything with a
 
 ## Install Blood
 
-Hemorva needs Blood `0.0.28`. The installer lives on the official
-Blood site:
+Hemorva needs Blood `0.0.28`. Install it from the official Blood site:
 
 ```sh title="Terminal"
 curl -fsSL https://blood-lang.org/install.sh | sh
@@ -18,26 +17,21 @@ export PATH="$HOME/.blood/bin:$PATH"
 blood --version
 ```
 
-## Get the code
+## Create your project
+
+Hemorva is a package you add to a project. Start from an empty Blood
+project and add Hemorva to it. Do not clone the Hemorva repo as the
+base of your app. That repo holds the framework package source.
 
 ```sh title="Terminal"
-git clone https://github.com/Hemorva-HQ/hemorva.git
-cd hemorva
-blood test
-```
-
-The framework repo is a Blood workspace. The main package is flat: it
-lives at the repo root (`package.blood` with `src: "."`), so other
-projects can consume it directly. Tested examples live in `examples/`,
-starting with `examples/hello-world`.
-
-## Use Hemorva from your own project
-
-From an empty Blood project:
-
-```sh title="Terminal"
+blood new my-api --name my_api
+cd my-api
 blood pkg add github:Hemorva-HQ/hemorva@v0.1.0
 ```
+
+Pin the exact release tag. On Blood `0.0.28`, `@latest` does not track
+new releases. Blood resolves it as the literal tag `latest`, so the
+command fails unless the repo has a tag with that name.
 
 Then copy the grants that `pkg add` prints into your `package.blood`
 (in a workspace, grants go in `workspace.blood`). Your own code names
@@ -60,9 +54,9 @@ Package {
 }
 ```
 
-Do not grant `hemorva -> http` itself once `http` is direct;
-`blood pkg lock` will reject it. There is no central registry; the
-tag pins the version.
+Do not grant `hemorva -> http` itself once `http` is direct.
+`blood pkg lock` rejects it. There is no central registry. The tag
+pins the version.
 
 ## Smallest working example
 
@@ -99,14 +93,49 @@ pub fn main() fails { std.sys.IoError, http.RouteConflict } {
 Run the server, then open `http://127.0.0.1:8080/notes`. The OpenAPI
 spec is at `/openapi.json` and the interactive page is at `/docs`.
 
-After the compiler is installed, the quickest start is the scaffold
-wrapper — see [Scaffold a project](/docs/scaffold). The manual path
-above is the same underneath.
+The scaffold wrapper on the [Scaffold](/docs/scaffold) page does the
+same steps for you. The manual path above is what it runs underneath.
+
+## Agent skill
+
+Coding agents can install the Hemorva skill with the `skills` CLI:
+
+```sh title="Terminal"
+npx skills add Hemorva-HQ/skills --skill hemorva
+```
+
+The skill lives in the
+[`Hemorva-HQ/skills`](https://github.com/Hemorva-HQ/skills) repo. It
+covers derived services, layers, `provide` composition, the
+middleware wrappers, SQLite migrations, and the `blood pkg add`
+consumption path above. Blood's own `blood` skill covers the
+language. This one covers Hemorva on top of it.
+
+There is no installed `hemorva` command yet. The framework repo ships
+`tools/hemorva-create`, an optional wrapper you run from a checkout.
+It is not a published CLI. See [Scaffold](/docs/scaffold).
+
+## Framework repo and examples
+
+Clone the framework repo to work on Hemorva itself, or to run its
+checked-in examples:
+
+```sh title="Terminal"
+git clone https://github.com/Hemorva-HQ/hemorva.git
+cd hemorva
+blood test
+```
+
+The main package is flat. It lives at the repo root (`package.blood`
+with `src: "."`), so other projects can consume it directly with
+`blood pkg add`, no `--path` needed. Tested examples live in
+`examples/`, starting with `examples/hello-world`.
 
 <Cards>
   <Card title="Hello world" href="/docs/hello-world" description="The smallest tested service, with query parameters and With responses" />
   <Card title="Middleware" href="/docs/middleware" description="CORS, request IDs, logging, config, and graceful serving" />
   <Card title="REST API with SQLite" href="/docs/rest-api" description="Product CRUD; the schema is created by a versioned migration" />
   <Card title="Authentication" href="/docs/authentication" description="Register, login, and JWT on SQLite" />
+  <Card title="Scaffold a project" href="/docs/scaffold" description="The manual path, plus the optional tools/hemorva-create wrapper" />
   <Card title="Changelog" href="/docs/changelog" description="Release notes for 0.1.0" />
 </Cards>
