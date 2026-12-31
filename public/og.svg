@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Hemorva: a minimalist HTTP framework for Blood">
+  <rect x="0" y="0" width="1200" height="630" fill="#fff6e5"/>
+  <rect x="24" y="24" width="1152" height="582" fill="none" stroke="#111111" stroke-width="6"/>
+
+  <!-- logo mark: exact path from public/logo.svg, scaled 0.9x, clear of the wordmark -->
+  <g transform="translate(100 78) scale(0.9)">
+    <path fill="#ff3b4e" d="M0 60 A60 60 0 0 1 120 60 C92 48 74 72 46 62 C28 56 14 58 0 60 Z M0 76 A60 60 0 0 0 120 76 C92 88 74 64 46 74 C28 80 14 78 0 76 Z"/>
+  </g>
+
+  <text x="96" y="330" font-family="Space Grotesk, Geist, sans-serif" font-size="104" font-weight="700" letter-spacing="3" fill="#ff3b4e">HEMORVA</text>
+  <text x="100" y="392" font-family="Geist, sans-serif" font-size="40" font-weight="500" fill="#111111">A minimalist HTTP framework for Blood</text>
+  <text x="100" y="446" font-family="Geist Mono, monospace" font-size="25" fill="#5c554b">hemorva.pages.dev</text>
+  <text x="100" y="512" font-family="Geist Mono, monospace" font-size="22" font-weight="700" letter-spacing="2" fill="#111111">route &#8594; bind &#8594; run &#8594; reply</text>
+
+  <!-- code card: the shape of an app, echoes DocsApp examples -->
+  <g transform="translate(676 96)">
+    <rect x="12" y="12" width="424" height="236" fill="#111111"/>
+    <rect x="0" y="0" width="424" height="236" fill="#ffffff" stroke="#111111" stroke-width="5"/>
+    <rect x="0" y="0" width="424" height="44" fill="#ff3b4e" stroke="#111111" stroke-width="5"/>
+    <text x="22" y="30" font-family="Geist Mono, monospace" font-size="20" font-weight="700" fill="#ffffff">main.blood</text>
+    <text x="22" y="86" font-family="Geist Mono, monospace" font-size="21" fill="#111111">@derive(http.Api)</text>
+    <text x="22" y="118" font-family="Geist Mono, monospace" font-size="21" fill="#111111">pub service Notes {</text>
+    <text x="44" y="150" font-family="Geist Mono, monospace" font-size="21" fill="#111111">@http.get(path: "/notes")</text>
+    <text x="44" y="182" font-family="Geist Mono, monospace" font-size="21" fill="#111111">fn list() -&gt; Vec&lt;Note&gt;</text>
+    <text x="22" y="214" font-family="Geist Mono, monospace" font-size="21" fill="#ff3b4e">layer Notes.Live: Notes</text>
+  </g>
+</svg>
