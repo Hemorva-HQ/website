@@ -1,0 +1,27 @@
+---
+title: Validation
+description: Manual request validation with a typed error and 422 responses
+---
+
+Hemorva has no validation derive. Validation stays manual, and it has one
+shape in the checked in examples: check cheap invariants at the top of the
+handler, fail with `ApiErr.Validation`, and touch state only after the
+checks pass.
+
+The checked in example is `examples/validation` in the framework repo. Its
+create handler checks three rules before it appends a product:
+
+- the name is not empty;
+- the price is not negative;
+- the stock is not negative.
+
+Invalid input answers `422` and does not change the list. That behaviour is
+tested with `http.TestServer` in `examples/validation/main_tests.blood`.
+
+```sh title="Terminal"
+cd examples/validation
+blood test
+blood run
+```
+
+Open `http://127.0.0.1:4004/docs`.

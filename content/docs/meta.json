@@ -11,6 +11,8 @@
     "errors",
     "rest-api",
     "authentication",
+    "route-groups",
+    "validation",
     "middleware",
     "scaffold",
     "testing",

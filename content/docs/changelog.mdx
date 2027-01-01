@@ -3,18 +3,24 @@ title: Changelog
 description: Hemorva release notes
 ---
 
+## 0.2.0
+
+Blood 0.0.29 is now the tested toolchain. The route-groups example uses the http.Api service prefix. The validation example keeps manual checks with 422 responses before state changes. OpenAPI schemas are still summary-level in Blood 0.0.29.
+
+Tested pair: Hemorva `0.2.0` with Blood `0.0.29`.
+
 ## 0.1.2
 
 The default port changed from 8080 to 4004. Set PORT explicitly if your deployment expects the old default. Examples now use 4004. The authentication example keeps its own example port.
 
-Tested pair: Hemorva `0.1.2` with Blood `0.0.28`.
+Tested pair: Hemorva `0.1.2` with Blood `0.0.29`.
 
 ## 0.1.1
 
 Documentation patch release.
 
 - Explains how Blood packages work: `blood pkg add` registers the package in `package.blood`, then the package name is its namespace in code (`hemorva.CorsApp`). There is no per-file package import.
-- Public examples now point at `blood pkg add github:Hemorva-HQ/hemorva@v0.1.2`.
+- Public examples now point at `blood pkg add github:Hemorva-HQ/hemorva@v0.2.0`.
 - No public API or runtime behaviour change from `0.1.0`.
 
 Tested pair: Hemorva `0.1.1` with Blood `0.0.28`.
@@ -41,7 +47,7 @@ Foundation consolidation before `0.1.0`.
 - The template catalog and repository map in the architecture document now match the actual repo layout.
 - Logo B (Split Vessel) is recorded as a repo asset.
 
-Tested pair: Hemorva `0.0.4` with Blood `0.0.28`.
+Tested pair: Hemorva `0.0.4` with Blood `0.0.29`.
 
 ## 0.0.3
 
@@ -53,7 +59,7 @@ Basic authentication becomes the third foundation release.
 
 Tokens issued before this release used the old issuer and audience. Sign in again to get a current token.
 
-Tested pair: Hemorva `0.0.3` with Blood `0.0.28`.
+Tested pair: Hemorva `0.0.3` with Blood `0.0.29`.
 
 ## 0.0.2
 
@@ -63,18 +69,18 @@ REST CRUD + SQLite becomes the second foundation release.
 - The SQLite pool is pinned in `main` with two WAL readers and a 5 second busy timeout.
 - Tests for the example cover the full CRUD lifecycle, the `404` and `422` mappings, and migration idempotency.
 
-Tested pair: Hemorva `0.0.2` with Blood `0.0.28`.
+Tested pair: Hemorva `0.0.2` with Blood `0.0.29`.
 
 ## 0.0.1
 
 First foundation release.
 
-- One-package workspace with the Blood `0.0.28` toolchain pinned.
+- One-package workspace with the Blood `0.0.29` toolchain pinned.
 - Hello-world example: derived service, layer, docs page at `/docs`.
 - REST API example on SQLite and authentication example with JWT.
 - This skeleton website, deployed to Cloudflare Pages.
 
-Tested pair: Hemorva `0.0.1` with Blood `0.0.28`.
+Tested pair: Hemorva `0.0.1` with Blood `0.0.29`.
 
 Blood's crypto and TLS are still unaudited pre-alpha. Do not use them
 in production.

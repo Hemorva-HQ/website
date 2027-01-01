@@ -1,0 +1,35 @@
+---
+title: Route groups
+description: Group routes with the http.Api service prefix on Blood 0.0.29
+---
+
+On Blood `0.0.29`, the derive can apply a static prefix to every route on a
+service:
+
+```text title="main.blood"
+@derive(http.Api)
+@http.Api(prefix: "/api/v1")
+pub service Notes {
+    @http.get(path: "/health", public: true)
+    fn health() -> str
+
+    @http.get(path: "/notes")
+    fn list() -> Vec<Note>
+}
+```
+
+The callable routes are `/api/v1/health` and `/api/v1/notes`. The prefix is
+static text. It cannot contain `{param}` captures. Put parameters in the
+route path itself, or on an `@http.mount` operation.
+
+Hemorva does not wrap this prefix. The checked in example is
+`examples/route-groups` in the framework repo.
+
+```sh title="Terminal"
+cd examples/route-groups
+blood test
+blood run
+```
+
+Open `http://127.0.0.1:4004/docs`. The OpenAPI document lists the prefixed
+paths.
